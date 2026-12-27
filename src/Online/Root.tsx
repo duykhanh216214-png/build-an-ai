@@ -131,18 +131,22 @@ function Launch({ api }: { api: API }) {
     }
     try {
       const url = new URL(location.href),
-        code = url.searchParams.get("code");
-      if (code) {
-        const { error } = await api.auth.exchangeCodeForSession(code);
-        history.replaceState(null, "", url.pathname === "/recover" ? "/recover" : "/");
-        if (error)
+        code = url.searchParams.get("code"),
+        fragment = new URLSearchParams(url.hash.slice(1)),
+        failed = [url.searchParams, fragment].some((p) => p.has("error") || p.has("error_code")),
+        recovery = url.pathname === "/recover";
+      if (code || failed) {
+        const invalid = failed || !code || (await api.auth.exchangeCodeForSession(code)).error;
+        if (!valid()) return;
+        history.replaceState(null, "", recovery && !invalid ? "/recover" : "/");
+        if (invalid) {
           throw new RequestError(
             401,
-            "Liên kết không còn hiệu lực. Hãy yêu cầu lại trên trình duyệt này.",
+            recovery
+              ? "Liên kết đặt lại mật khẩu không còn hiệu lực. Chọn “Quên mật khẩu?” để nhận thư mới."
+              : "Không thể mở liên kết này. Email có thể đã được xác minh. Hãy thử đăng nhập bằng mật khẩu đã tạo.",
           );
-      } else if (url.searchParams.has("error") || url.hash.includes("error=")) {
-        history.replaceState(null, "", "/");
-        throw new RequestError(401, "Liên kết đã hết hạn. Hãy yêu cầu lại.");
+        }
       }
       if (!valid()) return;
       const {

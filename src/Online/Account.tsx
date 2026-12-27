@@ -68,6 +68,7 @@ const authMessages: Record<string, string> = {
   over_request_rate_limit: "Thao tác quá nhanh. Hãy thử lại sau.",
   validation_failed: "Kiểm tra địa chỉ email và mật khẩu.",
   email_address_invalid: "Địa chỉ email không hợp lệ.",
+  email_address_not_authorized: "Dịch vụ gửi thư chưa hỗ trợ địa chỉ này. Hãy liên hệ quản trị viên.",
   user_already_exists: "Email này đã có tài khoản.",
 };
 type Step = "login" | "register" | "forgot" | "sent" | "verify" | "reset";
@@ -167,18 +168,22 @@ export function Credentials({
   };
   return (
     <form onSubmit={handle}>
-      {!login && (
-        <button type="button" className="ow-back" onClick={back}>
+      {!login && !verify && (
+        <button type="button" className="ow-back" onClick={back} disabled={busy}>
           <ArrowLeft />
           Đăng nhập
         </button>
       )}
       <div className="ow-kicker">ONLINE WORLD</div>
       <h1>{titles[step]}</h1>
-      {verify || step === "sent" ? (
+      {verify ? (
         <p>
-          {verify ? "Xác nhận tài khoản" : "Đặt lại mật khẩu"} qua liên kết gửi đến <b>{email}</b>.
-          Mở thư trong trình duyệt này để tiếp tục.
+          Mở liên kết mới nhất gửi đến <b>{email}</b> một lần trong trình duyệt này. Nếu trang
+          không mở được, quay lại đây và thử đăng nhập trước khi yêu cầu thư mới.
+        </p>
+      ) : step === "sent" ? (
+        <p>
+          Mở liên kết gửi đến <b>{email}</b> trong trình duyệt này để đặt lại mật khẩu.
         </p>
       ) : (
         <>
@@ -234,17 +239,28 @@ export function Credentials({
         </button>
       )}
       {error && <p role="alert">{error}</p>}
-      {step !== "sent" ? (
+      {verify ? (
+        <>
+          <button type="button" className="ow-primary ow-cta" onClick={back} disabled={busy}>
+            Đăng nhập
+            <ArrowRight />
+          </button>
+          <div className="ow-register">
+            Chưa nhận được thư?
+            <button type="submit" className="ow-link" disabled={busy}>
+              {busy ? "Đang gửi…" : "Gửi lại email"}
+            </button>
+          </div>
+        </>
+      ) : step !== "sent" ? (
         <button className="ow-primary ow-cta" disabled={busy}>
           {busy
             ? "Đang kết nối…"
-            : verify
-              ? "Gửi lại email"
-              : step === "forgot"
-                ? "Gửi liên kết"
-                : step === "reset"
-                  ? "Lưu mật khẩu"
-                  : titles[step]}
+            : step === "forgot"
+              ? "Gửi liên kết"
+              : step === "reset"
+                ? "Lưu mật khẩu"
+                : titles[step]}
           <ArrowRight />
         </button>
       ) : (

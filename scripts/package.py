@@ -23,7 +23,7 @@ README.md HUONG-DAN.txt Choi-game.cmd Choi-game.py ASSET-AUDIT.md package.json p
 vite.config.js eslint.config.js server/tsconfig.json server/.env.example
 supabase/config.jsonc supabase/.gitignore supabase/README.md
 collisions.mjs smoke.mjs audio-decode.mjs fleet-fixture.mjs
-dist/index.html dist/_redirects dist/_headers dist/revision.txt server-dist/index.mjs
+dist/index.html dist/_headers dist/revision.txt server-dist/index.mjs
 docs/architecture.md docs/migration.md docs/recovery.md docs/deployment.md docs/testing.md
 '''.split()))
 for pattern in ('.github/workflows/*.yml', 'server/*.ts', 'supabase/migrations/*.sql', 'supabase/functions/garage-archive/index.ts',
@@ -36,7 +36,6 @@ for folder, suffixes in [
     ('dist', '.webp .wav .ogg .jpg .txt .js .css .woff .woff2'),
 ]:
     files.update(p for p in Path(folder).rglob('*') if p.suffix in suffixes.split())
-files.add(Path('public/_redirects'))
 
 # Only compare byte strings. Never emit credentials or their values in exceptions.
 private = []

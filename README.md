@@ -4,6 +4,12 @@ Game mô phỏng lắp máy và phát triển AI trên nền gameplay v23. Ngư�
 
 Bản này cần cả trình duyệt, server và Supabase. Sau khi mất kết nối, cảnh chơi đóng. Khi kết nối lại, client tải phiên bản đã commit từ PostgreSQL. Không có chế độ chơi cục bộ bằng cách mở `index.html`.
 
+## Chơi thử qua Internet
+
+Mở [v25 Online World trên Cloudflare Pages](https://build-an-ai-staging.pages.dev/) bằng trình duyệt hỗ trợ WebGL 2. Mỗi người cần một tài khoản riêng đã xác minh. Khi dùng dịch vụ email mặc định của Supabase, chỉ thành viên nhóm dự án nhận được thư xác minh và đặt lại mật khẩu. Không dùng mật khẩu của dịch vụ khác để thử game.
+
+Máy chủ thử nghiệm chạy bằng hạn mức miễn phí, có thể ngủ khi vắng người. Tài khoản và dữ liệu ở đây tách riêng với bản chạy trên máy cá nhân và môi trường chính thức.
+
 ## Mở game từ ZIP
 
 Giải nén cả thư mục `build-an-ai-v25`. Cài Node.js 24 kèm npm, mở Docker Desktop hoặc Docker Engine rồi chạy **Choi-game.cmd** trên Windows hoặc **npm run play** trong thư mục game trên macOS và Linux. Vẫn có thể dùng `Choi-game.py` khi đã cài Python 3.9 trở lên. Xem [hướng dẫn đi kèm](HUONG-DAN.txt).

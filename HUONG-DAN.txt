@@ -21,7 +21,10 @@ Gói chung cho máy tính — Game 3D, máy chủ, mã nguồn và hướng dẫ
    Đọc thư xác minh tại http://127.0.0.1:54324/ trên cùng trình duyệt.
    Mở liên kết trong thư, tạo nhân vật rồi vào Aera Exchange.
    Dùng hai hồ sơ trình duyệt riêng nếu muốn thử hai người chơi.
-   Game kết nối máy chủ chạy trên máy bạn. Chưa có máy chủ v25 công cộng.
+   Bản ZIP kết nối máy chủ trên máy bạn. Để thử nhiều người qua Internet,
+   mở https://build-an-ai-staging.pages.dev/ trên từng máy. Tài khoản và
+   save thử nghiệm trên web tách riêng với bản ZIP. Khi chưa cấu hình SMTP
+   riêng, chỉ email của nhóm dự án Supabase nhận được thư xác minh trên web.
 
 3. Save và tài khoản
    Tiến trình nằm trong PostgreSQL của máy chủ. Không xóa volume Docker

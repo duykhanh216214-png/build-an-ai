@@ -37,6 +37,8 @@ Gói chung cho máy tính — Game 3D, máy chủ, mã nguồn và hướng dẫ
 
 4. Điều khiển
    WASD di chuyển, chuột nhìn quanh, Shift chạy, Space nhảy, E tương tác.
+   Khi đi lại, cuộn xuống để thấy nhân vật của bạn từ phía sau. Cuộn lên
+   để trở về góc nhìn thứ nhất. Ở bàn lắp PC, con lăn vẫn dùng để zoom.
    Tab mở cộng đồng, Enter mở chat. Trong Garage dùng B mở cửa hàng, I mở
    kho, O mở đơn hàng, M quản lý máy và H mở hạ tầng. Esc tạm dừng.
 

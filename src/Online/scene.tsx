@@ -1,13 +1,13 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
-import { MathUtils, PCFSoftShadowMap, PerspectiveCamera, Sprite, SpriteMaterial } from "three";
+import { PCFSoftShadowMap, PerspectiveCamera, Sprite, SpriteMaterial, type Vector3 } from "three";
 import { Movement } from "../Player/movement";
 import { avatar } from "../Player/avatar";
 import { paint } from "../Core/shapes";
 import { FirstPerson } from "../Camera/firstPerson";
 import { entrance, spawn, walk } from "./space";
 import { plazaModel, reflection } from "./plaza";
-import type { Appearance, Member } from "./protocol";
+import { starter, type Appearance, type Member } from "./protocol";
 import type { GameDataService } from "./GameDataService";
 
 function Tag({ name }: { name: string }) {
@@ -43,18 +43,63 @@ function Tag({ name }: { name: string }) {
   );
   return <primitive object={tag} />;
 }
-function Character({ member, service }: { member: Member; service: GameDataService }) {
-  const a = member.appearance;
+function useAvatar(a: Appearance) {
   const model = useMemo(() => avatar(a), [a.hair, a.color, a.coat, a.face, a.skin, a.accessory]);
-  const stride = useRef(0),
-    first = useRef(true);
   useEffect(() => {
     // The room's static shadow map is baked once. Avatars use their moving contact shadow.
     model.root.traverse((node) => {
       node.castShadow = false;
     });
-    first.current = true;
     return () => model.dispose();
+  }, [model]);
+  return model;
+}
+const noSubscription = () => () => {};
+export function LocalAvatar({
+  service,
+  position,
+  movement,
+  view,
+}: {
+  service?: GameDataService;
+  position: Vector3;
+  movement: Movement;
+  view: FirstPerson;
+}) {
+  const look = useSyncExternalStore(
+    service?.subscribe ?? noSubscription,
+    () => service?.profile.appearance ?? starter,
+  );
+  const model = useAvatar(look);
+  const stride = useRef(0);
+  useFrame(({ clock }, dt) => {
+    const root = model.root;
+    root.visible = view.follow.visible;
+    if (!root.visible) return;
+    // Use the same predicted transform as the camera, without a network round trip.
+    root.position.copy(position);
+    root.position.y += movement.height;
+    root.rotation.y = view.yaw;
+    const speed = movement.velocity.length();
+    stride.current += Math.min(dt, 0.1) * speed * 3;
+    const gesture = service?.gestures.get(service.profile.id);
+    model.animate(
+      clock.elapsedTime,
+      stride.current,
+      speed / 3.7,
+      movement.height,
+      gesture?.name,
+      gesture ? (performance.now() - gesture.time) / 1000 : 2,
+    );
+  });
+  return <primitive object={model.root} name="local-avatar" visible={false} />;
+}
+function Character({ member, service }: { member: Member; service: GameDataService }) {
+  const model = useAvatar(member.appearance);
+  const stride = useRef(0),
+    first = useRef(true);
+  useEffect(() => {
+    first.current = true;
   }, [model]);
   useFrame(({ clock, camera }, dt) => {
     const pose = service.latest.get(member.id),
@@ -170,7 +215,7 @@ export function Explorer({ service: s }: { service: GameDataService }) {
         v.look(e.movementX, e.movementY);
     };
     const wheel = (e: WheelEvent) => {
-      if (!s.overlay) v.fov = MathUtils.clamp(v.fov + e.deltaY * 0.04, 38, 85);
+      if (!s.overlay) v.scroll(e);
     };
     const clear = () => {
       keys.clear();
@@ -200,13 +245,14 @@ export function Explorer({ service: s }: { service: GameDataService }) {
     walk(m, p, keys, v.yaw, dt, s.visiting ? s.state : undefined, s.delivered);
     s.move(keys, v.yaw, p, m, dt);
     v.update(camera as PerspectiveCamera, p, m.height, dt);
+    v.follow.update(camera as PerspectiveCamera, dt, s.visiting ? s.state : undefined, s.delivered);
     const near = !s.owner && p.distanceTo(entrance) < 3.2;
     if (near !== s.near) {
       s.near = near;
       s.changed();
     }
-  });
-  return null;
+  }, -1);
+  return <LocalAvatar service={s} position={p} movement={m} view={v} />;
 }
 function Hall() {
   const root = useMemo(plazaModel, []);

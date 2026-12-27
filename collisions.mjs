@@ -48,6 +48,64 @@ try {
   const camera = new PerspectiveCamera(),
     manager = new InteractionManager();
   const { initial } = await server.ssrLoadModule("/src/Data/game.ts");
+  const { plaza } = await server.ssrLoadModule("/src/Online/space.ts");
+  const { depth, rackCollisions } = await server.ssrLoadModule("/src/Fleet/layout.ts");
+  const { bounds } = await server.ssrLoadModule("/src/Workshop/geometry.ts");
+  const pc = { x: 0.48, y: 1.47, z: 1.5, yaw: 0.2, state: "placed", support: 0 };
+  for (const bays of [0, 1, 14]) {
+    const data = bays ? { ...initial, fleet: { ...initial.fleet, bays }, workshop: { places: { pc } } } : undefined;
+    const solids = bays ? [...obstacles, ...rackCollisions(bays), bounds(pc)] : plaza;
+    const view = new FirstPerson(), p = new Vector3(), eye = new Vector3();
+    const frame = () => {
+      view.update(camera, p, 0, 1 / 60);
+      eye.copy(camera.position);
+      view.follow.update(camera, 1 / 60, data);
+    };
+    view.scroll({ deltaY: 100, ctrlKey: true });
+    assert.equal(view.follow.enabled, false);
+    view.scroll({ deltaY: 100 });
+    for (let i = 0; i < 60; i++) frame();
+    assert.equal(view.follow.visible, true);
+    for (let i = 0; i < 900; i++) {
+      view.yaw = i * 0.038;
+      view.pitch = 1.5 * Math.sin(i / 33);
+      frame();
+      const c = camera.position;
+      assert.ok(Math.abs(c.x) < (bays ? 3.58 : 8));
+      assert.ok(c.z > (bays ? -3.58 : -8.5) && c.z < (bays ? 3.58 + depth(bays) : 8.5));
+      assert.ok(c.y > 0 && c.y < (bays ? 2.77 : 5.25));
+      for (const b of solids) assert.ok(b.distanceToPoint(c) > 0.16);
+    }
+    view.pitch = view.yaw = 0;
+    p.z = bays ? 3.56 + depth(bays) : 6.72;
+    frame();
+    assert.equal(view.follow.visible, false);
+    p.z = bays > 1 ? 4.25 : 0;
+    for (let i = 0; i < 60; i++) frame();
+    assert.equal(view.follow.visible, true);
+    view.scroll({ deltaY: -100 });
+    for (let i = 0; i < 60; i++) frame();
+    assert.equal(view.follow.visible, false);
+    assert.deepEqual(camera.position, eye);
+  }
+  const atDoor = new FirstPerson(), spawn = new Vector3(0, 0, 2.32);
+  atDoor.scroll({ deltaY: 100 });
+  for (let i = 0; i < 90; i++) {
+    atDoor.update(camera, spawn, 0, 1 / 60);
+    atDoor.follow.update(camera, 1 / 60, initial);
+    assert.ok(camera.position.z <= 3.58, "stay clear of the roller shutter");
+  }
+  assert.ok(atDoor.follow.visible);
+  atDoor.setFocus("desk");
+  atDoor.update(camera, spawn, 0, 0.1);
+  assert.ok(!atDoor.follow.visible);
+  atDoor.setFocus(null);
+  for (let i = 0; i < 60; i++) {
+    atDoor.update(camera, spawn, 0, 1 / 60);
+    if (!atDoor.movingToStation) atDoor.follow.update(camera, 1 / 60, initial);
+  }
+  assert.ok(atDoor.follow.visible);
+  console.log("Follow camera, station clearance, tight walls, annex and return to first person passed");
   for (const [target, x, z, tx, ty, tz] of [
     ["desk", -1.7, -1.2, -1.5, 1.4, -3.5],
     ["crate", 2.3, 0.4, 2.56, 0.5, -1],

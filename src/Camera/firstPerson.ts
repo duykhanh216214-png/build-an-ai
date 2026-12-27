@@ -1,5 +1,6 @@
 import { MathUtils, PerspectiveCamera, Vector3 } from "three";
 import type { Target } from "../Interaction/manager";
+import { FollowCamera } from "./follow";
 
 const stations = {
   desk: { eye: new Vector3(-1.63, 1.75, -2.975), yaw: 0, pitch: -1.303 },
@@ -7,6 +8,7 @@ const stations = {
   crate: { eye: new Vector3(2.56, 1.7, -0.4), yaw: 0, pitch: -1.02 },
 };
 export class FirstPerson {
+  readonly follow = new FollowCamera();
   monitor = false;
   private tilt = 0;
   yaw = 0.06;
@@ -19,6 +21,16 @@ export class FirstPerson {
   private offsetY = 0;
   get movingToStation() {
     return this.blend > 0 || this.focus !== null;
+  }
+  scroll(event: WheelEvent) {
+    if (event.ctrlKey || event.metaKey || !event.deltaY) return;
+    const dy = event.deltaY * (event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? 120 : 1);
+    if (this.movingToStation || (!this.follow.enabled && (dy < 0 || this.fov < 68))) {
+      this.fov = MathUtils.clamp(this.fov + dy * 0.04, 38, this.movingToStation ? 85 : 68);
+      return;
+    }
+    this.fov = 68;
+    this.follow.scroll(dy);
   }
   setFocus(target: Target | null) {
     if (target) {
@@ -39,6 +51,7 @@ export class FirstPerson {
     }
   }
   update(camera: PerspectiveCamera, p: Vector3, height: number, dt: number) {
+    if (this.movingToStation) this.follow.suspend();
     this.tilt = MathUtils.damp(this.tilt, this.monitor ? 1 : 0, 12, dt);
     const { eye, yaw, pitch } = this.destination;
     this.blend = MathUtils.clamp(

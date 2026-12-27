@@ -36,7 +36,8 @@ npm run dev:server
 ## Chơi và chuyển dữ liệu
 
 - Với lần vào đầu tiên, chọn **Gửi save để xác minh** nếu thấy bản v23. Khi đổi domain, hãy nhập tệp JSON theo [hướng dẫn chuyển save](docs/migration.md). Nếu chọn **Xác nhận chơi mới**, tài khoản nhận Garage mới với $1,500 và không thể nhập đè sau đó.
-- Dùng WASD, chuột, Shift, Space, lăn chuột. Nhấp cảnh để khóa chuột nếu trình duyệt yêu cầu. Đến gần cửa và nhấn E hoặc chọn **Garage của tôi**. Tab mở danh sách phòng, hồ sơ, cộng đồng, lịch sử giao dịch và đăng xuất. Enter mở trò chuyện khi đang đi lại.
+- Dùng WASD để di chuyển, Shift để chạy và Space để nhảy. Nhấp cảnh để khóa chuột nếu trình duyệt yêu cầu. Đến gần cửa và nhấn E hoặc chọn **Garage của tôi**. Tab mở danh sách phòng, hồ sơ, cộng đồng, lịch sử giao dịch và đăng xuất. Enter mở trò chuyện khi đang đi lại.
+- Khi đi lại, cuộn xuống để nhìn nhân vật từ phía sau. Cuộn tiếp để lùi xa hơn, cuộn lên để trở về góc nhìn thứ nhất. Camera tự thu gần khi sát tường. Lúc lắp máy, cầm PC hoặc cắm dây, game tạm chuyển sang góc thao tác rồi trả lại góc nhìn đã chọn.
 - Trong Garage, nhấn B mua hàng, I mở kho, O xem đơn, M quản lý PC, H xem hạ tầng. E tương tác với đồ vật, R xoay, V mở dây và nguồn trong PC Builder, Q rời bàn. Esc tạm dừng tại Garage của mình.
 - Giá, danh mục, công thức thu nhập và giới hạn tích lũy v23 nằm trong các module gameplay dùng chung. Tài liệu điều khiển và lịch sử cũ được lưu [ở đây](docs/legacy-v23.md). Các lệnh chạy bản offline trong tài liệu lịch sử đã hết hiệu lực.
 

@@ -27,6 +27,7 @@
     "test:load": "node --env-file-if-exists=server/.env.local --import tsx tests/online/load.mjs",
     "test:backup": "node --env-file-if-exists=server/.env.local --import tsx tests/online/backup.mjs",
     "test:online-ui": "node --env-file-if-exists=server/.env.local --import tsx tests/online/browser.mjs",
+    "test:camera": "node --env-file-if-exists=server/.env.local --import tsx tests/online/camera.mjs",
     "test:staging-import": "node --env-file-if-exists=server/.env.local --import tsx tests/online/staging-import.mjs",
     "test:unit": "npm run test:rules && node --import tsx tests/online/gameplay.mjs --clock && node tests/online/config.mjs && node tests/online/staging-baseline.mjs && node tests/online/archive-edge.mjs",
     "test:staging": "npm run test:smoke && npm run test:multiplayer && npm run test:security && npm run test:staging-import",

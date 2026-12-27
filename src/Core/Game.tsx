@@ -1,6 +1,6 @@
 import type { GameDataService } from "../Online/GameDataService";
 import type { Intent } from "../Online/protocol";
-import { Peers, Explorer } from "../Online/scene";
+import { Peers, Explorer, LocalAvatar } from "../Online/scene";
 import { epochs } from "../AI/training";
 import { cycles } from "../Companion/statistics";
 import { ready as canEvolve } from "../Companion/generation";
@@ -27,7 +27,7 @@ import { rackCollisions } from "../Fleet/layout";
 import { Monitor } from "../Power/Monitor";
 import { useState, useMemo, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { MathUtils, Vector3, PCFShadowMap, PerspectiveCamera } from "three";
+import { Vector3, PCFShadowMap, PerspectiveCamera } from "three";
 import { Movement } from "../Player/movement";
 import { FirstPerson } from "../Camera/firstPerson";
 import { InteractionManager } from "../Interaction/manager";
@@ -648,6 +648,7 @@ function Controller({ game }: { game: Game }) {
         view.look(e.movementX, e.movementY);
     }
     function wheel(e: WheelEvent) {
+      if (game.online?.overlay || game.paused || game.welcome) return;
       if (game.catalogView.active) {
         game.catalogView.zoom(e.deltaY);
         return;
@@ -656,8 +657,8 @@ function Controller({ game }: { game: Game }) {
         game.studio.zoom(e.deltaY);
         return;
       }
-      if (!game.paused && !game.tab && view.focus !== "desk")
-        view.fov = MathUtils.clamp(view.fov + e.deltaY * 0.04, 38, 85);
+      if (!game.tab && view.focus !== "desk" && !game.hands.busy && !game.hands.action)
+        view.scroll(e);
     }
     document.addEventListener("pointerlockchange", lockChanged);
     document.addEventListener("mousemove", look);
@@ -736,11 +737,13 @@ function Controller({ game }: { game: Game }) {
       refresh();
     const cam = camera as PerspectiveCamera;
     if (game.tab === "fleet") {
+      view.follow.suspend();
       game.overview.update(game, cam);
       return;
     }
     if (cam.view?.enabled) cam.clearViewOffset();
     if (game.catalogView.active) {
+      view.follow.suspend();
       game.catalogView.update(camera as PerspectiveCamera, Math.min(0.1, delta));
       return;
     }
@@ -800,12 +803,17 @@ function Controller({ game }: { game: Game }) {
         game.data,
       );
     else manager.active = null;
+    if (game.welcome || hands.busy || hands.action || game.studio.active || view.movingToStation)
+      view.follow.suspend();
+    else view.follow.update(cam, dt, game.data, game.delivered);
     if (manager.bay !== priorBay || manager.active !== previous || game.data.minutes !== minutes) {
       if (!online) game.data = { ...game.data, minutes };
       refresh();
     }
-  });
-  return null;
+  }, -1);
+  return (
+    <LocalAvatar service={game.online} position={game.position} movement={movement} view={view} />
+  );
 }
 import "../UI/builder.css";
 import "../UI/theme.css";

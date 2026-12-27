@@ -1,0 +1,874 @@
+.ow {
+  --ow-tint: #ffad59;
+  --ow-edge: #34414d;
+  --ow-elev: #202c36;
+  --ow-dim: #a9b7c3;
+  --ow-ink: #121922;
+  --ow-paper: #eff5fb;
+  font:
+    500 14px/1.55 "Be Vietnam Pro",
+    system-ui,
+    sans-serif;
+  color: var(--ow-paper);
+  color-scheme: dark;
+  text-align: left;
+  letter-spacing: 0;
+  isolation: isolate;
+}
+.ow button,
+.ow input,
+.ow select,
+.ow textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: normal;
+  margin: 0;
+  min-width: 0;
+  transition:
+    background 0.14s,
+    border-color 0.14s,
+    color 0.14s;
+}
+.ow svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke-width: 1.9;
+}
+.ow :focus-visible {
+  outline: 2px solid var(--ow-tint);
+  outline-offset: 3px;
+}
+.ow button,
+.ow .ow-file {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 0 16px;
+  border-radius: 9px;
+  color: #f2f6f8;
+  background: #27333f;
+  border: 1px solid #3e4a57;
+  height: auto;
+  min-height: 42px;
+  font-weight: 700;
+  cursor: pointer;
+  transform: none;
+  box-shadow: none;
+}
+.ow button:hover,
+.ow .ow-file:hover {
+  background: #354555;
+  border-color: #596679;
+  transform: none;
+}
+.ow button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ow button.ow-primary {
+  color: #201912;
+  background: var(--ow-tint);
+  border-color: #ffbd78;
+}
+.ow button.ow-primary:hover {
+  background: #ffc078;
+}
+.ow .ow-cta,
+.ow .ow-file {
+  width: 100%;
+  min-height: 49px;
+  margin-top: 14px;
+}
+.ow .ow-file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.ow button.ow-link,
+.ow button.ow-back,
+.ow button.ow-icon {
+  background: none;
+  border: none;
+  color: var(--ow-dim);
+  padding: 0;
+  gap: 6px;
+  min-height: 30px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ow button.ow-icon {
+  border-radius: 9px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 6px;
+}
+.ow button.ow-icon:hover {
+  background: #ffffff0e;
+  color: white;
+}
+.ow button.ow-link,
+.ow button.ow-back:hover {
+  color: var(--ow-tint);
+}
+.ow button.ow-link:hover {
+  color: #ffe2be;
+}
+.ow button.ow-back {
+  margin-bottom: 22px;
+}
+.ow h1,
+.ow h2,
+.ow h3,
+.ow p,
+.ow small,
+.ow label,
+.ow b {
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  margin: 0;
+  text-transform: none;
+}
+.ow h1 {
+  font-size: clamp(26px, 2.5vw, 38px);
+  letter-spacing: -1.35px;
+  line-height: 1.25;
+  margin: 9px 0 32px;
+  font-weight: 700;
+}
+.ow h2 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+.ow h3 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--ow-dim);
+  text-transform: uppercase;
+  margin: 26px 0 11px;
+}
+.ow small {
+  display: block;
+  color: var(--ow-dim);
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+.ow b {
+  font-weight: 700;
+}
+.ow p {
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--ow-dim);
+  margin: 12px 0 20px;
+  overflow-wrap: anywhere;
+}
+.ow p[role="alert"] {
+  color: #ffb99c;
+}
+.ow label {
+  display: block;
+  margin: 20px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ow-input,
+.ow select,
+.ow input,
+.ow textarea {
+  border: 1px solid var(--ow-edge);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #19232d;
+  height: 49px;
+  color: var(--ow-paper);
+  padding: 0 14px;
+  margin-top: 8px;
+  width: 100%;
+  outline: none;
+  font:
+    500 14px "Be Vietnam Pro",
+    sans-serif;
+}
+.ow .ow-input input {
+  background: none;
+  border: 0;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  height: 100%;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.ow .ow-input > svg {
+  color: #94a4b3;
+  width: 18px;
+}
+.ow .ow-input button {
+  margin-right: -7px;
+}
+.ow .ow-input:focus-within,
+.ow select:focus,
+.ow label > input:focus,
+.ow textarea:focus {
+  border-color: var(--ow-tint);
+  box-shadow: 0 0 0 3px #ffac520f;
+  outline: none;
+}
+.ow input::placeholder {
+  color: #82919e;
+}
+.ow textarea {
+  height: 98px;
+  resize: vertical;
+  padding: 12px;
+}
+.ow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.ow-row button:last-child {
+  margin-left: auto;
+}
+.ow-kicker {
+  font-size: 11px;
+  color: var(--ow-tint);
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.ow-gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(486px, 43%);
+  background: #101720;
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+}
+.ow-art {
+  position: relative;
+  background:
+    linear-gradient(175deg, #050a13aa, transparent 31%, transparent 54%, #07111fdb 100%),
+    url("/garage-cover.jpg") 50% 49% / cover #203043;
+  border-right: 1px solid #475363;
+}
+.ow-art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0e142507, transparent 60%, #080e1433);
+  pointer-events: none;
+}
+.ow-brand {
+  position: absolute;
+  top: clamp(28px, 5.3vh, 62px);
+  left: clamp(32px, 4vw, 72px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -1.3px;
+  text-shadow: 0 3px 20px #091427;
+}
+.ow-brand svg {
+  height: 36px;
+  width: 36px;
+  color: var(--ow-tint);
+}
+.ow-caption {
+  position: absolute;
+  bottom: 7%;
+  left: 7%;
+  line-height: 1.2;
+  font-size: clamp(49px, 6vw, 100px);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+}
+.ow-caption .ow-kicker {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  margin-bottom: 9px;
+  color: #fdd6a0;
+}
+.ow-caption i {
+  display: block;
+  height: 3px;
+  width: 36px;
+  background: var(--ow-tint);
+}
+.ow-screen {
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  padding: 54px clamp(36px, 5.5vw, 100px);
+}
+.ow-card {
+  width: 100%;
+  max-width: 380px;
+}
+.ow .ow-forgot {
+  margin: 9px 0 19px auto;
+}
+.ow-register {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  color: var(--ow-dim);
+  margin-top: 25px;
+  font-size: 13px;
+}
+.ow-register button.ow-link {
+  font-weight: 700;
+}
+.ow .ow-register svg {
+  width: 15px;
+}
+.ow .ow-beacon {
+  width: 34px;
+  height: 34px;
+  color: var(--ow-tint);
+  margin-bottom: 12px;
+}
+.ow .spin {
+  animation: owspin 1.15s linear infinite;
+}
+@keyframes owspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ow-gate.wide {
+  display: flex;
+  justify-content: center;
+  background: radial-gradient(ellipse at 35% 26%, #243949, #10161e 66%);
+}
+.wide .ow-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: none;
+  border: none;
+}
+.wide .ow-caption {
+  display: none;
+}
+.wide .ow-screen {
+  width: min(980px, 100%);
+  padding: 105px 45px 36px;
+  z-index: 1;
+}
+.wide .ow-card {
+  max-width: none;
+}
+.ow-create {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 74px);
+}
+.ow-create h1 {
+  margin-bottom: 19px;
+}
+.ow-create label {
+  margin: 13px 0;
+}
+.ow-create input,
+.ow-create select {
+  height: 41px;
+}
+.ow-create .ow-preview {
+  position: relative;
+  height: clamp(390px, 63vh, 650px);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.ow-preview:before {
+  content: "";
+  position: absolute;
+  bottom: 5%;
+  width: 60%;
+  aspect-ratio: 4;
+  border-radius: 50%;
+  box-shadow: 0 15px 35px #111a26;
+  background: #223341;
+  border: 2px solid #496074;
+}
+.ow-preview b {
+  position: absolute;
+  top: 102%;
+  word-break: break-all;
+  font-size: 18px;
+  text-align: center;
+}
+.ow-option,
+.ow-colors {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  min-height: 42px;
+  margin: 6px 0;
+}
+.ow-option b {
+  font-size: 13px;
+}
+.ow-option select {
+  width: 60%;
+  margin: 0;
+}
+.ow-colors {
+  gap: 9px;
+  min-height: auto;
+}
+.ow .ow-colors button {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  border-radius: 50%;
+  padding: 0;
+  border: 0;
+}
+.ow .ow-colors button[aria-pressed="true"] {
+  outline: white 2px solid;
+  outline-offset: 2px;
+}
+.ow-colors svg {
+  stroke-width: 3;
+  filter: drop-shadow(0 1px 2px #000a);
+}
+.ow-create .ow-row {
+  margin-top: 24px;
+}
+.ow-create .ow-row .ow-primary {
+  flex: 1;
+}
+.ow-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+.ow-hud button,
+.ow-hud dialog {
+  pointer-events: auto;
+}
+.ow-hud .ow-location,
+.ow-hud .ow-travel,
+.ow-hud .ow-near,
+.ow-hud .ow-dock button,
+.ow-hud .ow-toast {
+  position: absolute;
+  border: 1px solid #d5e5fb38;
+  background: #131a22ed;
+  box-shadow: 0 4px 16px #08141c45;
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  min-height: 48px;
+}
+.ow-hud .ow-location {
+  left: 23px;
+  top: 21px;
+  text-align: left;
+  padding: 9px 15px;
+  gap: 13px;
+}
+.ow-hud .ow-location i,
+.ow-player i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #626f80;
+}
+.ow-hud .ow-location i,
+.ow-player i.active {
+  background: #65e9ba;
+  box-shadow: 0 0 9px #63e7b661;
+}
+.ow-hud .ow-travel {
+  right: 23px;
+  top: 21px;
+  color: #ffbc73;
+}
+.ow-hud .ow-near {
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.ow-hud .ow-near:hover {
+  transform: translateX(-50%);
+}
+.ow-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 3px #08141c;
+}
+.ow-dock {
+  position: absolute;
+  bottom: 19px;
+  right: 21px;
+  display: flex;
+  gap: 6px;
+}
+.ow-hud .ow-dock button {
+  position: static;
+  min-height: 42px;
+  padding: 0 12px;
+}
+.ow-dock button:hover {
+  background: #1e2b38;
+}
+.ow kbd {
+  border-radius: 5px;
+  background: #323d47;
+  border: 1px solid #5b6872;
+  font:
+    700 11px "Be Vietnam Pro",
+    sans-serif;
+  padding: 3px 5px;
+  color: #eefaef;
+}
+.ow-hud .ow-toast {
+  bottom: 20px;
+  left: 22px;
+  max-width: 40vw;
+  padding: 9px 15px;
+  max-height: 85px;
+  word-break: break-word;
+  overflow: hidden;
+}
+.ow .ow-panel {
+  position: fixed;
+  inset: 12px 12px 12px auto;
+  padding: 0;
+  margin: 0;
+  height: calc(100dvh - 24px);
+  max-height: none;
+  width: min(420px, 96vw);
+  max-width: none;
+  background: #121b25fa;
+  border-radius: 17px;
+  border: 1px solid #3c4a58;
+  color: inherit;
+  box-shadow: 0 20px 65px #08101e75;
+  overflow: auto;
+  scrollbar-color: #425264 transparent;
+  scrollbar-width: thin;
+}
+.ow .ow-panel::backdrop {
+  background: #050d1744;
+}
+.ow .ow-panel.ow-edit {
+  width: min(850px, 96vw);
+  margin: auto;
+  inset: 0;
+  height: max-content;
+  max-height: 96vh;
+}
+.ow-wrap {
+  padding: 23px;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.ow-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ow-title button:last-child {
+  margin-left: auto;
+}
+.ow-panel nav {
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  background: #0e1620;
+  border-radius: 10px;
+  margin-bottom: 17px;
+}
+.ow-panel nav button,
+.ow-panel nav button:hover {
+  flex: 1;
+  background: none;
+  border: 0;
+  font-size: 12px;
+  padding: 0 4px;
+  min-height: 36px;
+  color: var(--ow-dim);
+  border-radius: 7px;
+}
+.ow-panel nav button[aria-pressed="true"] {
+  background: #303d4b;
+  color: white;
+}
+.ow-hud .ow-player,
+.ow-entry {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 0;
+  text-align: left;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.ow-hud button.ow-player {
+  width: 100%;
+  border: none;
+  background: none;
+  border-bottom: 1px solid #ffffff14;
+  border-radius: 0;
+  justify-content: start;
+}
+.ow-hud button.ow-player:hover {
+  color: #ffc385;
+}
+.ow-player > div:nth-child(2),
+.ow-id > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.ow-player > i {
+  flex-shrink: 0;
+}
+.ow-chip {
+  color: #101823;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 37px;
+  height: 37px;
+  border-radius: 12px;
+  line-height: 1;
+}
+.ow-panel .ow-actions,
+.ow-gestures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+.ow .ow-actions button,
+.ow .ow-gestures button {
+  min-height: 40px;
+  padding: 8px;
+  font-size: 13px;
+}
+.ow .ow-actions small {
+  display: flex;
+  align-items: center;
+}
+.ow-gestures {
+  grid-template-columns: repeat(4, 1fr);
+}
+.ow .ow-gestures button {
+  flex-direction: column;
+  font-size: 11px;
+  gap: 5px;
+}
+.ow-gestures svg {
+  color: #ffb569;
+}
+.ow .ow-line {
+  background: none;
+  border: none;
+  justify-content: flex-start;
+  padding: 0;
+  align-self: flex-start;
+  color: #c1cfdb;
+  min-height: 36px;
+}
+.ow-entry {
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff1f;
+}
+.ow-entry > div:last-child {
+  text-align: right;
+  color: #ffc078;
+}
+.ow-person .ow-id {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  overflow-wrap: anywhere;
+}
+.ow-id > div:first-child {
+  width: 136px;
+  height: 168px;
+  border-radius: 12px;
+  background: #2b3a48;
+}
+.ow-risk {
+  border-top: 1px solid var(--ow-edge);
+  padding-top: 24px;
+  margin-top: 32px;
+}
+.ow-risk button {
+  background: none;
+  border: none;
+  color: #d3a997;
+  font-size: 13px;
+}
+.ow-chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.ow-chat .ow-row {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ow-chat .ow-row button {
+  font-size: 12px;
+  min-height: 32px;
+  padding: 0 11px;
+  flex-shrink: 0;
+}
+.ow-stream {
+  height: 0;
+  min-height: 130px;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px 0;
+  scrollbar-width: thin;
+}
+.ow-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 14px 0;
+  gap: 6px;
+}
+.ow-bubble.self {
+  align-items: flex-end;
+}
+.ow-bubble > div {
+  padding: 10px 14px;
+  border-radius: 3px 14px 14px 14px;
+  max-width: 90%;
+  background: #253443;
+  overflow-wrap: anywhere;
+}
+.ow-bubble.self > div {
+  border-radius: 14px 3px 14px 14px;
+  background: #175e5d;
+}
+@media (max-width: 820px) {
+  .ow-gate {
+    grid-template-columns: 1fr;
+    grid-template-rows: clamp(115px, 24vh, 240px) 1fr;
+  }
+  .ow-brand {
+    left: 24px;
+    top: 21px;
+    font-size: 20px;
+  }
+  .ow-caption {
+    display: none;
+  }
+  .ow-screen {
+    padding: 32px 25px;
+  }
+  .wide .ow-screen {
+    padding: 80px 22px 24px;
+  }
+  .ow-create {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .ow-create .ow-preview {
+    height: 250px;
+  }
+  .ow-preview b {
+    display: none;
+  }
+  .ow-create .ow-kicker {
+    display: none;
+  }
+  .ow-create h1 {
+    font-size: 24px;
+  }
+  .ow .ow-panel {
+    inset: 8px 8px 8px auto;
+    height: calc(100dvh - 16px);
+  }
+  .ow-panel .ow-wrap {
+    padding: 17px;
+  }
+  .ow-hud .ow-location,
+  .ow-hud .ow-travel {
+    top: 10px;
+    font-size: 12px;
+    padding: 8px;
+  }
+  .ow-hud .ow-location {
+    left: 10px;
+    max-width: 50vw;
+    overflow-wrap: anywhere;
+  }
+  .ow-hud .ow-travel {
+    right: 10px;
+  }
+}
+
+.ow-stations {
+  max-height: 188px;
+  overflow: auto;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.ow-stations li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  color: #e8eef7;
+  font-size: 14px;
+  border-bottom: 1px solid #ffffff14;
+}
+.ow-stations li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ow-stations li strong {
+  white-space: nowrap;
+  color: #a9bac9;
+  font-weight: 500;
+  font-size: 13px;
+}
+.ow-stations li strong[data-active="true"] {
+  color: #77e4c7;
+}

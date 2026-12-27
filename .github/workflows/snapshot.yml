@@ -1,0 +1,49 @@
+name: Offsite snapshot
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Protected environment. Production from main, staging from develop"
+        type: choice
+        options: [staging, production]
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: (github.ref == 'refs/heads/main' && inputs.target == 'production') || (github.ref == 'refs/heads/develop' && inputs.target == 'staging')
+    environment: ${{ inputs.target }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      APP_ENV: ${{ inputs.target }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: bash scripts/ci-archive-tools.sh
+      - name: Encrypt consistent game dump and Storage objects, upload and read back
+        env:
+          CONFIRM_PROJECT: ${{ vars.SUPABASE_PROJECT_REF }}
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          DATABASE_ADMIN_URL: ${{ secrets.DATABASE_ADMIN_URL }}
+          DB_CA_BASE64: ${{ secrets.DB_CA_BASE64 }}
+          BACKUP_RECIPIENT: ${{ vars.BACKUP_RECIPIENT }}
+          BACKUP_PUBLIC_KEY_BASE64: ${{ vars.BACKUP_PUBLIC_KEY_BASE64 }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          export PATH="/usr/lib/postgresql/17/bin:$PATH"
+          pg_dump --version
+          bash scripts/backup-offsite.sh

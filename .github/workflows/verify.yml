@@ -1,0 +1,66 @@
+name: Verify
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  online:
+    name: Online integration and security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm audit --audit-level=high
+      - name: Install pinned Supabase CLI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/stack-cli" --no-save --no-fund --no-audit supabase@3.8.0
+          echo "$RUNNER_TEMP/stack-cli/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Local Auth, Postgres, RLS, Storage and migration checks
+        run: bash scripts/ci-local.sh
+      - run: npm run build
+      - run: npm run build:server
+      - run: docker build --tag build-ai:verify .
+      - name: Chromium
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          node --input-type=module -e "import {chromium} from 'playwright'; console.log('CHROMIUM='+chromium.executablePath())" >> "$GITHUB_ENV"
+      - name: Real database, WebSocket, restore, security and two browsers
+        run: bash scripts/ci-test.sh
+  regression:
+    name: v23 browser group ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Chromium
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          node --input-type=module -e "import {chromium} from 'playwright'; console.log('CHROMIUM='+chromium.executablePath())" >> "$GITHUB_ENV"
+      - name: Isolated v23 specs
+        env:
+          PART: ${{ matrix.part }}
+          TEST_DPR: "0.45"
+        run: node tests/legacy-suite.mjs browsers

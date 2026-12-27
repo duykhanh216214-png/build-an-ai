@@ -1,0 +1,342 @@
+{
+  "environment": "development",
+  "time": "2026-12-27T02:43:49.574Z",
+  "levels": [
+    {
+      "players": 8,
+      "rooms": 1,
+      "signup": {
+        "ms": {
+          "median": 357.32,
+          "p95": 373.16,
+          "max": 402.37
+        },
+        "count": 8,
+        "totalMs": 572.77
+      },
+      "join": {
+        "ms": {
+          "median": 84.32,
+          "p95": 87.78,
+          "max": 88.6
+        },
+        "count": 8,
+        "totalMs": 88.67
+      },
+      "movement": {
+        "seconds": 3.36,
+        "clients": 8,
+        "inputs": 520,
+        "jumps": 8,
+        "runMetres": {
+          "median": 7.4,
+          "p95": 7.4,
+          "max": 7.4
+        },
+        "ackSamples": 513,
+        "ackSampleMs": {
+          "median": 34.66,
+          "p95": 77.55,
+          "max": 133.35
+        },
+        "receivedHz": {
+          "min": 19.67,
+          "median": 19.67,
+          "p95": 19.67,
+          "max": 19.67
+        }
+      },
+      "reconnect": {
+        "ms": {
+          "median": 179.81,
+          "p95": 179.81,
+          "max": 179.81
+        },
+        "count": 1,
+        "totalMs": 180.11
+      }
+    },
+    {
+      "players": 40,
+      "rooms": 5,
+      "signup": {
+        "ms": {
+          "median": 285.42,
+          "p95": 333.08,
+          "max": 383.09
+        },
+        "count": 32,
+        "totalMs": 1668.2
+      },
+      "join": {
+        "ms": {
+          "median": 140.86,
+          "p95": 278.52,
+          "max": 284.38
+        },
+        "count": 32,
+        "totalMs": 389.95
+      },
+      "movement": {
+        "seconds": 3.52,
+        "clients": 40,
+        "inputs": 2600,
+        "jumps": 40,
+        "runMetres": {
+          "median": 6.93,
+          "p95": 7.17,
+          "max": 7.17
+        },
+        "ackSamples": 2500,
+        "ackSampleMs": {
+          "median": 25.8,
+          "p95": 52.59,
+          "max": 282.93
+        },
+        "receivedHz": {
+          "min": 19.06,
+          "median": 19.34,
+          "p95": 19.34,
+          "max": 19.34
+        }
+      },
+      "reconnect": {
+        "ms": {
+          "median": 154.51,
+          "p95": 154.51,
+          "max": 154.51
+        },
+        "count": 1,
+        "totalMs": 154.61
+      }
+    },
+    {
+      "players": 80,
+      "rooms": 10,
+      "signup": {
+        "ms": {
+          "median": 314.09,
+          "p95": 527.15,
+          "max": 652.42
+        },
+        "count": 40,
+        "totalMs": 2341.21
+      },
+      "join": {
+        "ms": {
+          "median": 84,
+          "p95": 103.32,
+          "max": 108.45
+        },
+        "count": 40,
+        "totalMs": 243.99
+      },
+      "movement": {
+        "seconds": 3.32,
+        "clients": 80,
+        "inputs": 5200,
+        "jumps": 80,
+        "runMetres": {
+          "median": 7.39,
+          "p95": 7.47,
+          "max": 7.47
+        },
+        "ackSamples": 4998,
+        "ackSampleMs": {
+          "median": 26.79,
+          "p95": 52.57,
+          "max": 152.71
+        },
+        "receivedHz": {
+          "min": 19,
+          "median": 19.3,
+          "p95": 19.3,
+          "max": 19.3
+        }
+      },
+      "reconnect": {
+        "ms": {
+          "median": 151.53,
+          "p95": 151.53,
+          "max": 151.53
+        },
+        "count": 1,
+        "totalMs": 151.65
+      }
+    },
+    {
+      "players": 200,
+      "rooms": 25,
+      "signup": {
+        "ms": {
+          "median": 330.5,
+          "p95": 492.42,
+          "max": 659.12
+        },
+        "count": 120,
+        "totalMs": 7137.43
+      },
+      "join": {
+        "ms": {
+          "median": 87.13,
+          "p95": 105.62,
+          "max": 107.86
+        },
+        "count": 120,
+        "totalMs": 692.05
+      },
+      "movement": {
+        "seconds": 3.28,
+        "clients": 200,
+        "inputs": 13000,
+        "jumps": 200,
+        "runMetres": {
+          "median": 7.06,
+          "p95": 7.23,
+          "max": 7.29
+        },
+        "ackSamples": 12615,
+        "ackSampleMs": {
+          "median": 26.85,
+          "p95": 60.21,
+          "max": 66.07
+        },
+        "receivedHz": {
+          "min": 19.8,
+          "median": 19.8,
+          "p95": 19.8,
+          "max": 20.11
+        }
+      },
+      "reconnect": {
+        "ms": {
+          "median": 174.51,
+          "p95": 174.51,
+          "max": 174.51
+        },
+        "count": 1,
+        "totalMs": 176.48
+      }
+    }
+  ],
+  "garageCapacity": {
+    "capacity": 6,
+    "ownerSeat": true,
+    "outsiderDenied": true
+  },
+  "garages": {
+    "ms": {
+      "median": 186.21,
+      "p95": 1040.88,
+      "max": 1106.34
+    },
+    "count": 199,
+    "totalMs": 3374.32
+  },
+  "orders": {
+    "ms": {
+      "median": 380.34,
+      "p95": 618.33,
+      "max": 657.81
+    },
+    "count": 200,
+    "totalMs": 658.74
+  },
+  "retries": {
+    "ms": {
+      "median": 395.25,
+      "p95": 582.05,
+      "max": 589.25
+    },
+    "count": 200,
+    "totalMs": 600.54
+  },
+  "pulses": [
+    {
+      "ms": {
+        "median": 798.28,
+        "p95": 1192.63,
+        "max": 1234.44
+      },
+      "count": 200,
+      "totalMs": 1260.57
+    },
+    {
+      "ms": {
+        "median": 447.52,
+        "p95": 629.1,
+        "max": 644.43
+      },
+      "count": 200,
+      "totalMs": 664.45
+    },
+    {
+      "ms": {
+        "median": 391.19,
+        "p95": 638.86,
+        "max": 652.64
+      },
+      "count": 200,
+      "totalMs": 673.83
+    },
+    {
+      "ms": {
+        "median": 278.03,
+        "p95": 533.27,
+        "max": 544.19
+      },
+      "count": 200,
+      "totalMs": 577.44
+    },
+    {
+      "ms": {
+        "median": 251.83,
+        "p95": 367.26,
+        "max": 374.99
+      },
+      "count": 200,
+      "totalMs": 391.68
+    }
+  ],
+  "readbacks": {
+    "ms": {
+      "median": 418.85,
+      "p95": 509.64,
+      "max": 515.43
+    },
+    "count": 200,
+    "totalMs": 526.72
+  },
+  "mixed": {
+    "seconds": 60.15,
+    "worldRooms": 5,
+    "world": 40,
+    "garages": 80,
+    "owners": 80,
+    "visitors": 80,
+    "inputs": 232800,
+    "ackSamples": 222897,
+    "ackSampleMs": {
+      "median": 33.78,
+      "p95": 58.26,
+      "max": 211.81
+    },
+    "receivedHz": {
+      "min": 19.08,
+      "median": 19.1,
+      "p95": 19.1,
+      "max": 19.1
+    },
+    "writes": 4800,
+    "writeMs": {
+      "median": 126.5,
+      "p95": 289.22,
+      "max": 486.85
+    },
+    "roomMessages": 30,
+    "guestLampChanges": 480,
+    "verifiedOwners": 80,
+    "disconnects": 0
+  },
+  "complete": true
+}

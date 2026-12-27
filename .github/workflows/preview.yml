@@ -1,0 +1,43 @@
+name: Protected staging preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-preview
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/develop'
+    environment: preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      APP_ENV: staging
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      VITE_API_URL: ${{ vars.VITE_API_URL }}
+      VITE_WORLD_WS_URL: ${{ vars.VITE_WORLD_WS_URL }}
+      CLIENT_URL: ${{ vars.CLIENT_URL }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Restrict to the fixed review alias and staging API
+        run: node scripts/gate.mjs --preview
+      - run: node scripts/stamp.mjs && npm run build
+      - run: npm install --prefix "$RUNNER_TEMP/pages-cli" --no-save --no-audit --no-fund wrangler@4.177.0
+      - name: Deploy development branch to its isolated preview alias
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          "$RUNNER_TEMP/pages-cli/node_modules/.bin/wrangler" pages deploy dist --project-name "$CF_PAGES_PROJECT" --branch review --commit-hash "$GITHUB_SHA"
+          curl --retry 10 --retry-all-errors --retry-delay 5 -fsS "$CLIENT_URL/revision.txt?check=$GITHUB_SHA" | grep -Fx "$GITHUB_SHA"

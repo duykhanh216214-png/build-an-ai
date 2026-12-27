@@ -1,0 +1,125 @@
+name: Release
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      approve_sha:
+        description: "Production only. Confirm the full reviewed main commit SHA"
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.event_name == 'push' || (github.ref == 'refs/heads/main' && inputs.approve_sha == github.sha)
+    uses: ./.github/workflows/verify.yml
+  deploy:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    environment: ${{ github.event_name == 'push' && 'staging' || 'production' }}
+    env:
+      APP_ENV: ${{ github.event_name == 'push' && 'staging' || 'production' }}
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      VITE_API_URL: ${{ vars.VITE_API_URL }}
+      VITE_WORLD_WS_URL: ${{ vars.VITE_WORLD_WS_URL }}
+      CLIENT_URL: ${{ vars.CLIENT_URL }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      RAILWAY_PROJECT_ID: ${{ vars.RAILWAY_PROJECT_ID }}
+      RAILWAY_ENVIRONMENT_ID: ${{ vars.RAILWAY_ENVIRONMENT_ID }}
+      RAILWAY_SERVICE_ID: ${{ vars.RAILWAY_SERVICE_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify branch, environment, origins and project
+        run: node scripts/gate.mjs
+      - run: node scripts/stamp.mjs
+      - run: npm run build && npm run build:server
+      - name: Install pinned Supabase CLI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/stack-cli" --no-save --no-fund --no-audit supabase@3.8.0
+          echo "$RUNNER_TEMP/stack-cli/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Install release CLIs before exposing credentials
+        run: |
+          npm install --prefix "$RUNNER_TEMP/deploy-cli" --no-save --no-audit --no-fund wrangler@4.177.0 @railway/cli@5.91.2
+          echo "$RUNNER_TEMP/deploy-cli/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: bash scripts/ci-archive-tools.sh
+      - name: Verify a pre-provisioned staging baseline without changing remote history
+        if: github.event_name == 'push'
+        env:
+          CONFIRM_PROJECT: ${{ vars.SUPABASE_PROJECT_REF }}
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          DATABASE_ADMIN_URL: ${{ secrets.DATABASE_ADMIN_URL }}
+          DB_CA_BASE64: ${{ secrets.DB_CA_BASE64 }}
+        run: node scripts/staging-baseline.mjs
+      - name: Preview additive migrations on the exact project
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase db push --remote="$SUPABASE_PROJECT_REF" --skip-vault --dry-run
+      - name: Encrypt consistent game dump and Storage objects, upload and read back
+        env:
+          ALLOW_FIRST_INSTALL: "yes"
+          CONFIRM_PROJECT: ${{ vars.SUPABASE_PROJECT_REF }}
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          DATABASE_ADMIN_URL: ${{ secrets.DATABASE_ADMIN_URL }}
+          DB_CA_BASE64: ${{ secrets.DB_CA_BASE64 }}
+          BACKUP_RECIPIENT: ${{ vars.BACKUP_RECIPIENT }}
+          BACKUP_PUBLIC_KEY_BASE64: ${{ vars.BACKUP_PUBLIC_KEY_BASE64 }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          export PATH="/usr/lib/postgresql/17/bin:$PATH"
+          pg_dump --version
+          bash scripts/backup-offsite.sh
+      - name: Migrate without seed data or Vault changes
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase db push --remote="$SUPABASE_PROJECT_REF" --skip-vault --yes
+      - name: Start singleton and await exact healthy commit
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          test -n "$RAILWAY_TOKEN"
+          railway up --ci --project "$RAILWAY_PROJECT_ID" --environment "$RAILWAY_ENVIRONMENT_ID" --service "$RAILWAY_SERVICE_ID"
+          node scripts/probe.mjs --api-only --wait
+      - name: Publish SPA and verify cache, security headers and deep links
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          wrangler pages deploy dist --project-name "$CF_PAGES_PROJECT" --branch "$GITHUB_REF_NAME" --commit-hash "$GITHUB_SHA"
+          node scripts/probe.mjs --web-only --wait
+      - name: Confirm authenticated WebSocket with dedicated monitor
+        env:
+          SMOKE_EMAIL: ${{ secrets.SMOKE_EMAIL }}
+          SMOKE_PASSWORD: ${{ secrets.SMOKE_PASSWORD }}
+          SMOKE_USERNAME: ${{ vars.SMOKE_USERNAME }}
+        run: node scripts/probe.mjs --setup-monitor
+      - name: Staging transactions, multiplayer, security and migration intake
+        if: github.event_name == 'push'
+        env:
+          ALLOW_STAGING_TESTS: "yes"
+          TEST_API_URL: ${{ vars.VITE_API_URL }}
+          TEST_WS_URL: ${{ vars.VITE_WORLD_WS_URL }}
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: npm run test:staging

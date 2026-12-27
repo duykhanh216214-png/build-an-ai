@@ -1,0 +1,89 @@
+main .launch {
+  flex-wrap: wrap;
+}
+main .newRun {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #e2e8f2;
+  background: #222933;
+  border: 1px solid #ffffff29;
+  border-radius: 8px;
+}
+main article .newRun {
+  margin-top: 10px;
+  height: 42px;
+}
+main .newRun:hover {
+  border-color: #efa553;
+}
+main section article.glass {
+  max-height: 94vh;
+  overflow: auto;
+}
+main dialog.resetGame {
+  margin: auto;
+  pointer-events: auto;
+  background: linear-gradient(135deg, #232c37, #10151b);
+  color: #f2f4f7;
+  border: 1px solid #ffffff24;
+  border-radius: 16px;
+  width: min(446px, 92vw);
+  padding: 28px;
+  box-shadow: 0 22px 80px #0009;
+  text-align: left;
+  max-height: 92vh;
+}
+.resetGame::backdrop {
+  background: #05090edb;
+  backdrop-filter: blur(5px);
+}
+main dialog.resetGame h2 {
+  font-size: 23px;
+  letter-spacing: -0.5px;
+  margin: 12px 0;
+}
+main dialog.resetGame p {
+  font:
+    500 14px/1.65 "Be Vietnam Pro",
+    sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  margin: 12px 0;
+  color: #c4d0df;
+}
+main dialog.resetGame p[role="alert"] {
+  color: #ffac97;
+}
+.freshStart {
+  background: #121922;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #ffbf6c;
+  font-weight: 700;
+}
+.resetActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+main .resetGame .resetActions button {
+  background: #303d4c;
+  color: #eef4ff;
+  font-size: 14px;
+  width: auto;
+  flex: 1;
+  height: 46px;
+  border-radius: 8px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+main .resetGame .resetActions .eraseRun {
+  background: #ff927c;
+  color: #281310;
+  flex: 2;
+}
+main .resetGame .resetActions button:hover {
+  filter: brightness(1.12);
+}

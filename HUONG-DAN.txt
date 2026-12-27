@@ -1,0 +1,53 @@
+BUILD AN AI  /  v25 ONLINE WORLD
+Gói chung cho máy tính — Game 3D, máy chủ, mã nguồn và hướng dẫn
+
+1. Bắt đầu
+   Giải nén toàn bộ ZIP vào thư mục bạn có quyền ghi. Mở build-an-ai-v25.
+   Cài Node.js 24 kèm npm từ https://nodejs.org/ và khởi động Docker Desktop
+   hoặc Docker Engine. Trình duyệt cần hỗ trợ WebGL 2.
+
+   Windows       Nhấp đúp Choi-game.cmd
+   macOS/Linux   Mở Terminal trong thư mục trên và chạy npm run play
+   Python 3.9+   Có thể dùng py Choi-game.py hoặc python3 Choi-game.py
+
+   Trình mở tải thư viện và sử dụng Supabase CLI 3.8.0. Docker tải các
+   dịch vụ ở lần chạy đầu. Cần Internet và vài GB trống. Đợi cửa sổ lệnh
+   thông báo game đã sẵn sàng. Nếu cần, mở http://127.0.0.1:5173/
+   Không mở trực tiếp dist/index.html.
+
+2. Đăng ký tài khoản
+   Tải ZIP công khai không cần tài khoản ChatGPT. Khi chơi, đăng ký bằng
+   email thử và một mật khẩu mới dành riêng cho môi trường này.
+   Đọc thư xác minh tại http://127.0.0.1:54324/ trên cùng trình duyệt.
+   Mở liên kết trong thư, tạo nhân vật rồi vào Aera Exchange.
+   Dùng hai hồ sơ trình duyệt riêng nếu muốn thử hai người chơi.
+   Game kết nối máy chủ chạy trên máy bạn. Chưa có máy chủ v25 công cộng.
+
+3. Save và tài khoản
+   Tiến trình nằm trong PostgreSQL của máy chủ. Không xóa volume Docker
+   hoặc dùng db reset nếu còn cần dữ liệu. Bản ZIP không kèm tài khoản,
+   mật khẩu hay save cá nhân. Dừng game bằng Ctrl+C trong cửa sổ lệnh.
+   Chạy lại cùng trình mở để tiếp tục. Docker lưu riêng dữ liệu theo project.
+   Nếu đã chơi v23 hoặc v24, giữ nguyên dữ liệu trình duyệt cũ. Đọc
+   docs/migration.md trước khi chọn Tạo Garage mới. Tạo mới đóng quyền nhập
+   save vào tài khoản này. Công cụ xuất ở tools/export-v23.
+
+4. Điều khiển
+   WASD di chuyển, chuột nhìn quanh, Shift chạy, Space nhảy, E tương tác.
+   Tab mở cộng đồng, Enter mở chat. Trong Garage dùng B mở cửa hàng, I mở
+   kho, O mở đơn hàng, M quản lý máy và H mở hạ tầng. Esc tạm dừng.
+
+5. Thư mục trong gói
+   dist/              Bản web đã build
+   server-dist/       Bản máy chủ Node.js đã build
+   src/ và public/    Mã game và tài nguyên
+   server/            API, xác thực, mô phỏng, phòng và giao dịch
+   supabase/          Cấu hình và migration PostgreSQL
+   docs/ và README.md Hướng dẫn chạy, vận hành, kiểm thử và triển khai
+
+6. Khi gặp lỗi
+   Đóng ứng dụng khác đang dùng cổng 5173, 2567 hoặc 54321–54324.
+   Kiểm tra Docker đã chạy và máy còn đủ chỗ. Nếu cần chạy từng bước,
+   xem README.md. Stack local chỉ dùng để thử trên máy của bạn. Không mở
+   cổng máy tính ra Internet hoặc chia sẻ khóa Supabase, mật khẩu hay file .env.
+   Để triển khai máy chủ riêng, làm theo docs/deployment.md.

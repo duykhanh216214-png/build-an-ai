@@ -1,0 +1,184 @@
+.bench .wireMode {
+  color: var(--mint);
+}
+.bench.power .benchList button {
+  padding: 7px 2px;
+  gap: 9px;
+}
+.power .benchList span {
+  justify-content: center;
+  font-size: 11px;
+  background: #ffffff0e;
+  min-width: 23px;
+  height: 23px;
+  border: 1px solid #ffffff23;
+  border-radius: 7px;
+}
+.power .benchList button svg {
+  margin-left: auto;
+  color: var(--mint);
+}
+.power .inspection {
+  margin: 14px 0 4px;
+  background: #080f18a6;
+  border-radius: 10px;
+  padding: 11px;
+  font-size: 13px;
+}
+.inspection b {
+  color: var(--mint);
+}
+.power[data-stage="fault"] .inspection b {
+  color: #ffb581;
+}
+.inspection div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.inspection span {
+  color: var(--muted);
+}
+.power .fault {
+  display: flex;
+  gap: 8px;
+  padding: 9px 0;
+  color: #f0dccb;
+  font-size: 12px;
+  line-height: 1.5;
+  border-top: 1px solid #ffffff13;
+}
+.power .fault svg {
+  width: 14px;
+  height: 14px;
+  color: #ffbb75;
+  flex: none;
+  margin-top: 2px;
+}
+.power .build .buy {
+  padding: 9px;
+}
+.bench button.jack,
+.bench button.switch {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #0a1420ed;
+  color: #fff;
+  border: 1px solid #f4d392;
+  box-shadow: 0 2px 6px #0008;
+  justify-content: center;
+  border-radius: 50%;
+  width: 23px;
+  height: 23px;
+  line-height: 1;
+  font-size: 11px;
+  font-weight: 700;
+}
+.bench button.jack.linked {
+  border-color: #62dabb;
+  color: #69f6cb;
+  width: 19px;
+  height: 19px;
+}
+.bench button.jack.target,
+.bench button.jack:hover {
+  color: #112132;
+  background: var(--mint);
+  box-shadow: 0 0 0 6px #69f6cb4d;
+  border-color: white;
+}
+.bench button.jack.target::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 29px;
+  white-space: nowrap;
+  background: #082026;
+  color: var(--mint);
+  font: 600 11px monospace;
+  padding: 5px 8px;
+  border-radius: 7px;
+}
+.bench button.switch {
+  border-radius: 10px;
+  width: auto;
+  padding: 5px 8px;
+  height: 28px;
+  gap: 5px;
+  border-color: #a7b5c4;
+}
+.bench .switch.on,
+.bench .disk {
+  background: #67ebc5;
+  color: #071f25;
+  border-color: var(--mint);
+}
+.bench.power .tip {
+  font-size: 13px;
+  max-width: 46vw;
+}
+.bench .disk {
+  padding: 8px;
+  border-radius: 8px;
+}
+.firmware footer span {
+  gap: 7px;
+  color: var(--mint);
+}
+.firmware footer {
+  max-width: 96vw;
+  gap: 16px;
+}
+@media (max-height: 680px) {
+  .power .inspection {
+    margin-top: 6px;
+  }
+  .power .inspection div {
+    display: none;
+  }
+  .power .build .buy,
+  .power .tray .buy {
+    margin-top: 6px;
+    padding: 6px;
+  }
+  .bench button.jack {
+    width: 19px;
+    height: 19px;
+  }
+}
+main:has(.firmware) canvas {
+  cursor: default;
+}
+.firmware footer {
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .firmware footer {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .firmware footer span:has(svg) {
+    display: none;
+  }
+}
+#ai-name {
+  visibility: hidden;
+  pointer-events: auto;
+  position: absolute;
+  box-sizing: border-box;
+  user-select: text;
+  color: #fff;
+  background: #1d3043;
+  border: 1px solid #50667f;
+  border-radius: 9px;
+  padding: 0 1em;
+  font:
+    700 18px "Be Vietnam Pro",
+    sans-serif;
+  outline-color: #ff863c;
+}
+#ai-name::placeholder {
+  color: #b5c3d6;
+}
+.bench button.personal-toggle {
+  color: #ffb680;
+}

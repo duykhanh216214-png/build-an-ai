@@ -1,0 +1,427 @@
+header .money {
+  margin-right: 0;
+}
+header .shortcuts {
+  margin-right: auto;
+  gap: 0;
+  padding: 0 4px;
+}
+header .shortcuts button {
+  background: none;
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+  gap: 9px;
+}
+.shortcuts button:hover,
+.shortcuts svg {
+  color: #6cf5c3;
+}
+.shipping {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  white-space: nowrap;
+  z-index: 1;
+}
+.shipping svg {
+  color: #6df3cd;
+  width: 20px;
+}
+.market {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #020b137a;
+  backdrop-filter: blur(7px);
+  z-index: 3;
+  --mint: #6ef1c4;
+  --edge: #ffffff19;
+  --mute: #a5b6c7;
+}
+.terminal {
+  width: min(1140px, 96vw);
+  height: min(780px, 92vh);
+  background: #101923;
+  border: 1px solid #ffffff30;
+  border-radius: 22px;
+  box-shadow: 0 28px 85px #02090fcc;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: 14px;
+}
+.market nav,
+.market .row,
+.market strong,
+.summary p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.market nav {
+  padding: 14px 20px;
+  background: #1a2633;
+  border-bottom: 1px solid var(--edge);
+}
+.market button {
+  font-size: 14px;
+  height: 38px;
+  background: #ffffff09;
+  border-radius: 10px;
+  color: #bfd0df;
+  gap: 8px;
+  padding: 0 13px;
+  font-weight: 500;
+}
+.market button:hover:not(:disabled) {
+  background: #ffffff18;
+  color: white;
+  filter: none;
+}
+.market button[aria-pressed="true"],
+.part button,
+.market .empty button {
+  background: #67efc41c;
+  color: var(--mint);
+}
+.market strong {
+  color: var(--mint);
+  font-size: 17px;
+}
+.market nav strong,
+.market .row > :last-child:not(:only-child) {
+  margin-left: auto;
+}
+.market nav b {
+  font-size: 12px;
+  border-radius: 20px;
+  color: #102522;
+  background: var(--mint);
+  padding: 2px 6px;
+}
+.market kbd {
+  font-size: 11px;
+  min-width: 21px;
+  height: 22px;
+  border-color: #ffffff40;
+  color: inherit;
+}
+.market h2,
+.market h3,
+.market p {
+  margin: 0;
+}
+.market h2 {
+  font-size: 23px;
+  letter-spacing: -0.7px;
+}
+.market h3 {
+  font-size: 16px;
+  letter-spacing: -0.35px;
+}
+.market small {
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mute);
+}
+.browse {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+}
+.browse.shop {
+  grid-template-columns: minmax(0, 1fr) 28%;
+}
+.market .scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #435769 transparent;
+  min-height: 0;
+}
+.catalog,
+.cart,
+.orders {
+  padding: 24px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 19px;
+}
+.filters button {
+  font-size: 13px;
+  padding: 0 11px;
+  height: 32px;
+  border-radius: 18px;
+}
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  gap: 13px;
+}
+.part,
+.order,
+.held {
+  background: linear-gradient(145deg, #202e3d, #182330);
+  padding: 16px;
+  border-radius: 15px;
+  border: 1px solid var(--edge);
+}
+.part {
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s;
+}
+.part:hover {
+  border-color: #7eeacc66;
+}
+.part small {
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 5px 0;
+}
+.hardware {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(2px 6px 6px #0207107a);
+}
+.visual {
+  height: 103px;
+  margin: -6px -6px 3px;
+}
+.market p {
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.6;
+}
+.part p {
+  margin: 4px 0 16px;
+  font-size: 12px;
+}
+.part .row {
+  margin-top: auto;
+}
+.part button {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+.cart {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--edge);
+  background: #14202d;
+}
+.cart > .row {
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--edge);
+}
+.cart > .scroll {
+  flex: 1;
+}
+.cartLine {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: 13px;
+}
+.cartLine .row + .row {
+  margin-top: 11px;
+}
+.cartLine button,
+.cartLine .row button:last-child {
+  height: 27px;
+  width: 27px;
+  padding: 0;
+  margin: 0;
+}
+.summary p {
+  margin: 12px 0;
+}
+.summary .row,
+.summary strong {
+  font-size: 19px;
+  font-weight: bold;
+}
+.market .summary button {
+  margin-top: 16px;
+  width: 100%;
+  height: 45px;
+  background: var(--mint);
+  color: #08271e;
+  font-weight: bold;
+}
+.market .summary button:hover:not(:disabled) {
+  background: #a7ffdf;
+  color: #08271e;
+}
+.market button:disabled {
+  opacity: 0.37;
+  cursor: default;
+}
+.market [role="alert"] {
+  color: #ffa38e;
+  text-align: center;
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--mute);
+  gap: 14px;
+  min-height: 170px;
+  height: 60%;
+}
+.empty svg {
+  height: 40px;
+  width: 40px;
+  stroke-width: 1.4;
+}
+.orders {
+  width: min(100%, 810px);
+  margin: 0 auto;
+}
+.order,
+.held {
+  margin-top: 17px;
+  padding: 20px;
+}
+.order strong {
+  font-size: 15px;
+}
+.order progress {
+  accent-color: var(--mint);
+  width: 100%;
+  height: 8px;
+  margin: 15px 0 7px;
+}
+.order .line {
+  border-bottom: 1px solid var(--edge);
+  padding: 9px 0;
+}
+.line .hardware {
+  width: 62px;
+  height: 42px;
+}
+.paid {
+  margin-top: 14px;
+}
+@media (max-width: 960px) {
+  header .shortcuts button {
+    font-size: 0;
+    gap: 3px;
+    padding: 0 7px;
+  }
+  .catalog,
+  .cart,
+  .orders {
+    padding: 14px;
+  }
+  .parts {
+    grid-template-columns: repeat(auto-fill, minmax(min(175px, 100%), 1fr));
+  }
+  .market nav {
+    gap: 4px;
+    padding: 9px;
+  }
+  .market nav button {
+    padding: 0 8px;
+  }
+  .browse.shop {
+    grid-template-columns: minmax(0, 1fr) 235px;
+  }
+}
+@media (max-width: 740px) {
+  .market nav kbd,
+  .shortcuts kbd,
+  .market nav button svg:not(:last-child) {
+    display: none;
+  }
+  .market nav button,
+  .market nav strong {
+    font-size: 12px;
+  }
+  .market .summary button {
+    margin-top: 6px;
+  }
+  header {
+    gap: 5px;
+  }
+  .market nav strong svg {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  header .shortcuts {
+    position: absolute;
+    top: 59px;
+    left: 0;
+    height: 40px;
+  }
+  header .shortcuts button {
+    height: 38px;
+  }
+  .shipping {
+    top: 116px;
+    font-size: 11px;
+    padding: 0 8px;
+  }
+  .browse.shop {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55% 45%;
+  }
+  .cart {
+    border-top: 1px solid var(--edge);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .cart > .row {
+    display: none;
+  }
+  .market nav button {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+  .market nav {
+    gap: 2px;
+  }
+  .part {
+    padding: 10px;
+  }
+  .parts {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .market h3,
+  .part button,
+  .market strong {
+    font-size: 12px;
+  }
+  .visual {
+    height: 75px;
+  }
+  .cart .empty {
+    min-height: 0;
+    height: 100%;
+  }
+}
+.market .cartLine .row button:last-child:not(:only-child) {
+  margin-left: 0;
+}
+.market .summary .row,
+.market .paid {
+  justify-content: space-between;
+}
+.market .toBench {
+  margin-top: 10px;
+}

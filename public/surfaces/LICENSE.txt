@@ -1,0 +1,7 @@
+CC0 1.0 Universal, Poly Haven. Converted locally to WebP.
+https://polyhaven.com/license
+brick    https://polyhaven.com/a/factory_brick
+slab     https://polyhaven.com/a/concrete_floor_02
+oak      https://polyhaven.com/a/wood_table_worn
+steel    https://polyhaven.com/a/blue_metal_plate
+yard     https://polyhaven.com/a/factory_yard

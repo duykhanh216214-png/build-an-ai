@@ -1,0 +1,311 @@
+{
+  "environment": "development",
+  "time": "2026-12-27T02:27:52.944Z",
+  "levels": [
+    {
+      "players": 8,
+      "rooms": 1,
+      "signup": {
+        "ms": {
+          "median": 439.98,
+          "p95": 454.74,
+          "max": 470.41
+        },
+        "count": 8,
+        "totalMs": 664.06
+      },
+      "join": {
+        "ms": {
+          "median": 94.68,
+          "p95": 98.14,
+          "max": 100.04
+        },
+        "count": 8,
+        "totalMs": 102.27
+      },
+      "movement": {
+        "seconds": 3.24,
+        "clients": 8,
+        "inputs": 520,
+        "jumps": 8,
+        "runMetres": {
+          "median": 7.18,
+          "p95": 7.18,
+          "max": 7.18
+        },
+        "ackSamples": 520,
+        "ackSampleMs": {
+          "median": 32.24,
+          "p95": 48.38,
+          "max": 52.64
+        },
+        "receivedHz": {
+          "min": 20.06,
+          "median": 20.06,
+          "p95": 20.06,
+          "max": 20.06
+        }
+      },
+      "reconnect": {
+        "ms": {
+          "median": 156.24,
+          "p95": 156.24,
+          "max": 156.24
+        },
+        "count": 1,
+        "totalMs": 156.35
+      }
+    },
+    {
+      "players": 40,
+      "rooms": 5,
+      "signup": {
+        "ms": {
+          "median": 313.85,
+          "p95": 447.52,
+          "max": 520.51
+        },
+        "count": 32,
+        "totalMs": 1858.14
+      },
+      "join": {
+        "ms": {
+          "median": 86.03,
+          "p95": 137.01,
+          "max": 137.67
+        },
+        "count": 32,
+        "totalMs": 220.12
+      },
+      "movement": {
+        "seconds": 3.24,
+        "clients": 40,
+        "inputs": 2600,
+        "jumps": 40,
+        "runMetres": {
+          "median": 7.14,
+          "p95": 7.15,
+          "max": 7.15
+        },
+        "ackSamples": 2554,
+        "ackSampleMs": {
+          "median": 26.53,
+          "p95": 51.67,
+          "max": 65.45
+        },
+        "receivedHz": {
+          "min": 19.73,
+          "median": 19.73,
+          "p95": 20.04,
+          "max": 20.04
+        }
+      },
+      "reconnect": {
+        "ms": {
+          "median": 187.9,
+          "p95": 187.9,
+          "max": 187.9
+        },
+        "count": 1,
+        "totalMs": 187.96
+      }
+    },
+    {
+      "players": 80,
+      "rooms": 10,
+      "signup": {
+        "ms": {
+          "median": 381.7,
+          "p95": 552.1,
+          "max": 671.05
+        },
+        "count": 40,
+        "totalMs": 2775.21
+      },
+      "join": {
+        "ms": {
+          "median": 135.7,
+          "p95": 230.83,
+          "max": 247.29
+        },
+        "count": 40,
+        "totalMs": 447.24
+      },
+      "movement": {
+        "seconds": 3.28,
+        "clients": 80,
+        "inputs": 5200,
+        "jumps": 80,
+        "runMetres": {
+          "median": 7.17,
+          "p95": 7.19,
+          "max": 7.19
+        },
+        "ackSamples": 5135,
+        "ackSampleMs": {
+          "median": 29.25,
+          "p95": 52.22,
+          "max": 80.57
+        },
+        "receivedHz": {
+          "min": 19.81,
+          "median": 19.81,
+          "p95": 19.81,
+          "max": 19.81
+        }
+      },
+      "reconnect": {
+        "ms": {
+          "median": 199.64,
+          "p95": 199.64,
+          "max": 199.64
+        },
+        "count": 1,
+        "totalMs": 199.86
+      }
+    },
+    {
+      "players": 200,
+      "rooms": 25,
+      "signup": {
+        "ms": {
+          "median": 365.67,
+          "p95": 738.89,
+          "max": 961.15
+        },
+        "count": 120,
+        "totalMs": 8195.9
+      },
+      "join": {
+        "ms": {
+          "median": 108.4,
+          "p95": 145.97,
+          "max": 150.14
+        },
+        "count": 120,
+        "totalMs": 835.87
+      },
+      "movement": {
+        "seconds": 3.3,
+        "clients": 200,
+        "inputs": 13000,
+        "jumps": 200,
+        "runMetres": {
+          "median": 7.09,
+          "p95": 7.33,
+          "max": 7.33
+        },
+        "ackSamples": 12648,
+        "ackSampleMs": {
+          "median": 27.6,
+          "p95": 57.04,
+          "max": 80.22
+        },
+        "receivedHz": {
+          "min": 19.71,
+          "median": 19.71,
+          "p95": 20.01,
+          "max": 20.01
+        }
+      },
+      "reconnect": {
+        "ms": {
+          "median": 145.51,
+          "p95": 145.51,
+          "max": 145.51
+        },
+        "count": 1,
+        "totalMs": 145.54
+      }
+    }
+  ],
+  "garageCapacity": {
+    "capacity": 6,
+    "ownerSeat": true,
+    "outsiderDenied": true
+  },
+  "garages": {
+    "ms": {
+      "median": 104.52,
+      "p95": 151.74,
+      "max": 168.73
+    },
+    "count": 199,
+    "totalMs": 1450.86
+  },
+  "orders": {
+    "ms": {
+      "median": 239.47,
+      "p95": 419.51,
+      "max": 439.67
+    },
+    "count": 200,
+    "totalMs": 440.49
+  },
+  "retries": {
+    "ms": {
+      "median": 230.25,
+      "p95": 345.68,
+      "max": 350.09
+    },
+    "count": 200,
+    "totalMs": 363.41
+  },
+  "pulses": [
+    {
+      "ms": {
+        "median": 302.88,
+        "p95": 470.02,
+        "max": 478.39
+      },
+      "count": 200,
+      "totalMs": 488.44
+    },
+    {
+      "ms": {
+        "median": 308.13,
+        "p95": 504.08,
+        "max": 526.2
+      },
+      "count": 200,
+      "totalMs": 534.36
+    },
+    {
+      "ms": {
+        "median": 245,
+        "p95": 421.99,
+        "max": 432.38
+      },
+      "count": 200,
+      "totalMs": 445.13
+    },
+    {
+      "ms": {
+        "median": 277.2,
+        "p95": 551.48,
+        "max": 566.15
+      },
+      "count": 200,
+      "totalMs": 581.66
+    },
+    {
+      "ms": {
+        "median": 257.91,
+        "p95": 445.4,
+        "max": 465.22
+      },
+      "count": 200,
+      "totalMs": 474.77
+    }
+  ],
+  "readbacks": {
+    "ms": {
+      "median": 409.01,
+      "p95": 477.68,
+      "max": 481.95
+    },
+    "count": 200,
+    "totalMs": 488.99
+  },
+  "complete": true
+}

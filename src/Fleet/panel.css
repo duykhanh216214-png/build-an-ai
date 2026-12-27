@@ -1,0 +1,549 @@
+.fleet9 {
+  --side: clamp(316px, 29vw, 390px);
+  --gold: #ffb55d;
+  --stroke: #ffffff21;
+  --dim: #a6b4c7;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(
+    0deg,
+    #03091263,
+    transparent 25%,
+    transparent 82%,
+    #0307126b
+  );
+}
+.fleet9 .pane9,
+.veil9 {
+  pointer-events: auto;
+  background: linear-gradient(145deg, #19212af7, #0d1016fa);
+  border: 1px solid #d7e9ff38;
+  box-shadow: 0 9px 28px #05081061;
+  border-radius: 14px;
+}
+.fleet9 svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.fleet9 button,
+.fleet9 select,
+.fleet9 input {
+  height: 37px;
+  font:
+    600 12px/1.4 "Be Vietnam Pro",
+    sans-serif;
+  letter-spacing: 0;
+  padding: 0 11px;
+  gap: 7px;
+  color: #e7edf7;
+  background: #ffffff0c;
+  border-radius: 8px;
+  border: 1px solid #ffffff13;
+  white-space: nowrap;
+}
+.fleet9 input,
+.fleet9 select {
+  color-scheme: dark;
+  background: #0d141c;
+  min-width: 0;
+  outline-color: var(--gold);
+}
+.fleet9 button[aria-pressed="true"] {
+  color: var(--gold);
+  background: #ffaf4617;
+  border-color: #ffb55d5c;
+}
+.fleet9 button.hot9 {
+  background: #ffb354;
+  color: #231b12;
+  font-weight: 800;
+}
+.fleet9 button.danger9 {
+  background: #f661511c;
+  color: #ff9487;
+  border-color: #ff92772b;
+}
+.fleet9 button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.fleet9 button:not(:disabled):hover {
+  filter: brightness(1.15);
+  border-color: #e7f5ff88;
+  box-shadow: inset 0 0 0 100px #ffffff0b;
+}
+.fleet9 span,
+.fleet9 .bar9,
+.fleet9 .balance9,
+.fleet9 .name9,
+.fleet9 .buttons9,
+.fleet9 .metrics9,
+.fleet9 .ai9,
+.fleet9 .state9,
+.fleet9 .label9,
+.fleet9 .top9,
+.fleet9 .bays9,
+.fleet9 .filters9,
+.fleet9 .facts9 > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fleet9 .bar9 {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  padding: 10px 12px;
+}
+.fleet9 .title9 {
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin: 0 10px 0 4px;
+}
+.fleet9 .title9 svg,
+.fleet9 .infr9 svg,
+.fleet9 .balance9 svg,
+.fleet9 .ai9 svg,
+.fleet9 .bays9 b {
+  color: var(--gold);
+}
+.fleet9 .title9 svg {
+  height: 22px;
+  width: 22px;
+}
+.fleet9 .title9 b {
+  color: #bcc9d9;
+  font-size: 11px;
+}
+.fleet9 .balance9 {
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+.fleet9 em,
+.fleet9 .earning,
+.fleet9 .on {
+  color: #77e4b5;
+  font-style: normal;
+  font-size: 12px;
+}
+.fleet9 .detail9,
+.fleet9 .directory9 {
+  position: absolute;
+  right: 18px;
+  top: 88px;
+  bottom: 16px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #445164 transparent;
+  padding: 18px;
+  width: var(--side);
+}
+.fleet9 .top9 {
+  position: absolute;
+  top: 88px;
+  left: 18px;
+}
+.fleet9 .top9 button {
+  background: #111820d9;
+}
+.fleet9 h2 {
+  font-size: 23px;
+  letter-spacing: -0.7px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.fleet9 small {
+  letter-spacing: 1.3px;
+  color: var(--dim);
+  font-size: 10px;
+  font-weight: 700;
+}
+.fleet9 .name9 {
+  justify-content: space-between;
+}
+.fleet9 .state9 {
+  font-size: 12px;
+  margin: 3px 0 13px;
+  color: var(--dim);
+}
+.fleet9 .state9.on,
+.fleet9 .state9.earning {
+  color: #77e4b5;
+}
+.fleet9 .state9 i {
+  display: block;
+  border-radius: 50%;
+  background: currentColor;
+  width: 7px;
+  height: 7px;
+}
+.fleet9 .state9 b,
+.fleet9 .ai9 em,
+.fleet9 .wide9 svg:last-child {
+  margin-left: auto;
+}
+.fleet9 .state9 b {
+  color: #96cfff;
+}
+.fleet9 .facts9 {
+  border-top: 1px solid var(--stroke);
+  border-bottom: 1px solid var(--stroke);
+  padding: 9px 0;
+  display: grid;
+  gap: 6px;
+}
+.fleet9 .facts9 > div {
+  color: var(--dim);
+  font-size: 12px;
+  justify-content: space-between;
+}
+.fleet9 .facts9 b {
+  font-weight: 600;
+  color: #f4f6fa;
+}
+.fleet9 .metrics9 {
+  margin: 12px 0;
+  font-size: 12px;
+  justify-content: space-between;
+}
+.fleet9 .metrics9 span {
+  gap: 4px;
+}
+.fleet9 .metrics9 svg {
+  color: #96cfff;
+  width: 14px;
+}
+.fleet9 .buttons9 button {
+  flex: 1;
+  min-width: 0;
+  padding: 0 7px;
+  gap: 5px;
+}
+.fleet9 .buttons9 button[title] {
+  flex: 0 0 37px;
+}
+.fleet9 .wide9 {
+  width: 100%;
+  margin-top: 8px;
+  justify-content: flex-start;
+}
+.fleet9 .group9,
+.fleet9 .bottom9 {
+  margin: 14px 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--stroke);
+}
+.fleet9 .bottom9 {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.fleet9 .ai9 {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.fleet9 p {
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 6px 0 12px;
+}
+.fleet9 .strip9 {
+  position: absolute;
+  bottom: 16px;
+  left: 18px;
+  right: calc(var(--side) + 32px);
+  width: max-content;
+  max-width: calc(100% - var(--side) - 52px);
+  padding: 12px 14px;
+  margin: auto;
+}
+.fleet9 .label9 {
+  font-size: 11px;
+  color: #c0cddd;
+  justify-content: space-between;
+  gap: 22px;
+}
+.fleet9 .label9 b {
+  color: white;
+  white-space: nowrap;
+}
+.fleet9 .bays9 {
+  margin-top: 9px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #53606d transparent;
+  padding-bottom: 2px;
+}
+.fleet9 .bays9 button {
+  height: 32px;
+  max-width: 210px;
+  flex: none;
+  overflow: hidden;
+  justify-content: flex-start;
+}
+.fleet9 .msg9 {
+  position: absolute;
+  left: 50%;
+  top: 84px;
+  transform: translateX(-50%);
+  max-width: 92vw;
+  white-space: normal;
+  z-index: 2;
+  background: #5a2b1c;
+  border-color: #ffad87;
+  color: #ffe9df;
+}
+.fleet9.list9 {
+  pointer-events: auto;
+  background: #070a0d9c;
+  backdrop-filter: blur(6px);
+}
+.fleet9 .directory9 {
+  left: 18px;
+  width: auto;
+  display: flex;
+  flex-direction: column;
+}
+.fleet9 .filters9 {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.fleet9 .filters9 input {
+  flex: 1;
+  min-width: 152px;
+}
+.fleet9 .cards9 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(306px, 100%), 1fr));
+  gap: 14px;
+  overflow: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+}
+.fleet9 .cards9 button {
+  display: block;
+  height: auto;
+  text-align: left;
+  padding: 14px;
+  color: white;
+  white-space: normal;
+  font-weight: 500;
+  border-color: var(--stroke);
+}
+.fleet9 .cards9 .name9 {
+  margin-bottom: 10px;
+}
+.fleet9 .cards9 .name9 > div {
+  flex: 1;
+  overflow: hidden;
+}
+.fleet9 .cards9 strong {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.fleet9 .cards9 img {
+  width: 74px;
+  height: 58px;
+  object-fit: contain;
+  background: radial-gradient(#8ce1ff26, transparent);
+  border-radius: 8px;
+}
+.fleet9 .cards9 small {
+  display: block;
+  margin-top: 7px;
+  letter-spacing: 0.25px;
+}
+.fleet9 .veil9 {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  background: #02050ac2;
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  z-index: 4;
+}
+.fleet9 form {
+  width: min(410px, 93vw);
+  padding: 24px;
+  max-height: 94vh;
+  overflow: auto;
+}
+.fleet9 form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+}
+.fleet9 form .buttons9 {
+  margin-top: 18px;
+}
+.fleet9 .receipt9 {
+  max-height: 130px;
+  overflow: auto;
+  line-height: 1.75;
+  font-size: 12px;
+  background: #0003;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.fleet9 p[role="alert"],
+.fleet9 .warn,
+.fleet9 .state9.warn {
+  color: #ffac81;
+}
+@media (max-width: 1170px) {
+  main header .shortcuts button {
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .fleet9 .title9 b,
+  .fleet9 .infr9 span {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  main header .shortcuts button svg,
+  .fleet9 .balance9 svg,
+  .fleet9 .infr9,
+  .fleet9 .title9 {
+    display: none;
+  }
+  .fleet9 .bar9 {
+    gap: 5px;
+    padding: 8px;
+  }
+  .fleet9 .strip9 {
+    margin-left: 0;
+  }
+}
+@media (max-width: 700px) {
+  .fleet9 .balance9 em,
+  .fleet9 .bar9 button svg:not(:only-child),
+  .fleet9 .label9,
+  .fleet9 .top9 button:first-child {
+    display: none;
+  }
+  .fleet9 .bar9,
+  .fleet9 .detail9,
+  .fleet9 .strip9,
+  .fleet9 .directory9 {
+    left: 6px;
+    right: 6px;
+    width: auto;
+    max-width: unset;
+  }
+  .fleet9 .bar9 {
+    top: 6px;
+    padding: 5px;
+  }
+  .fleet9 .detail9 {
+    top: 56%;
+    bottom: 6px;
+  }
+  .fleet9 .top9 {
+    top: 64px;
+    left: 6px;
+  }
+  .fleet9 .strip9 {
+    top: auto;
+    bottom: 45%;
+    padding: 4px;
+  }
+  .fleet9 .bays9 {
+    margin: 0;
+  }
+  .fleet9 .bar9 button {
+    font-size: 11px;
+    padding: 0 6px;
+  }
+  .fleet9 .balance9 {
+    margin: 0 0 0 auto;
+    font-size: 12px;
+  }
+}
+main .spec9 {
+  font-size: 12px;
+  line-height: 1.65;
+  margin-top: 9px;
+  color: #bcc9d6;
+  max-width: 300px;
+}
+.spec9 strong,
+.spec9 b {
+  display: block;
+  color: #ffbf78;
+}
+main .market .part .brand9 {
+  font-size: 11px;
+  color: #a8b6c9;
+  margin: 0 0 10px;
+}
+main .market .part p {
+  margin-bottom: 6px;
+}
+main .market .sell9 {
+  margin-top: 6px;
+}
+main .search03 {
+  flex-wrap: wrap;
+}
+main .search03 label {
+  min-width: 185px;
+}
+main .search03 select {
+  padding: 0 6px;
+  max-width: 146px;
+}
+@media (max-width: 1060px) {
+  main header .shortcuts button {
+    font-size: 12px;
+    gap: 3px;
+    padding: 0 6px;
+  }
+}
+.fleet9 .title9 b,
+.fleet9 small,
+.fleet9 .label9,
+.fleet9 .cards9 small {
+  font-size: 12px;
+}
+.fleet9 .wide9 {
+  justify-content: center;
+}
+.fleet9 .wide9 svg:last-child {
+  margin-left: 0;
+}
+.fleet9 .cards9 strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 1100px) {
+  .fleet9 button,
+  .fleet9 input,
+  .fleet9 select,
+  .fleet9 .facts9 > div,
+  .fleet9 .metrics9,
+  .fleet9 .state9,
+  .fleet9 .ai9,
+  .fleet9 em {
+    font-size: 13px;
+  }
+  .fleet9 .bar9 button,
+  .fleet9 .facts9 b,
+  .fleet9 .ai9,
+  .fleet9 .wide9 {
+    font-size: 14px;
+  }
+}

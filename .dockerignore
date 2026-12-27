@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!server/
+!server/*.ts
+!server/tsconfig.json
+!src/
+!src/**
+**/.env*
+**/*.pem
+**/*.key
+**/*.log

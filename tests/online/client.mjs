@@ -21,9 +21,12 @@ if (
   )
 )
   throw Error("Isolated development or designated staging required");
+const providerAPI =
+  /^[a-z0-9-]+\.up\.railway\.app$/.test(env.STAGING_API_HOST ?? "") &&
+  base === "https://" + env.STAGING_API_HOST + "/api/v1";
 if (
   !local &&
-  (!/^https:\/\/api-staging\.[a-z0-9.-]+\/api\/v1$/.test(base) ||
+  ((!providerAPI && !/^https:\/\/api-staging\.[a-z0-9.-]+\/api\/v1$/.test(base)) ||
     ws !== base.replace("https:", "wss:").replace("/api/v1", "") ||
     !env.SUPABASE_PROJECT_REF ||
     env.SUPABASE_URL !== "https://" + env.SUPABASE_PROJECT_REF + ".supabase.co")
@@ -32,7 +35,11 @@ if (
 if (local && ![base, ws].every((u) => ["localhost", "127.0.0.1"].includes(new URL(u).hostname)))
   throw Error("Local tests require loopback");
 const authConfig = {
-  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  auth: {
+    persistSession: false,
+    autoRefreshToken: false,
+    detectSessionInUrl: false,
+  },
 };
 export const admin = createClient(env.SUPABASE_URL, env.SUPABASE_SECRET_KEY, authConfig);
 export const auth = () =>
@@ -79,7 +86,11 @@ export async function create({
   email = "world-" + suffix() + "@example.test",
   password = randomUUID() + "Aa1!",
 } = {}) {
-  const user = await admin.auth.admin.createUser({ email, password, email_confirm: true });
+  const user = await admin.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+  });
   if (user.error) throw Error(user.error.message);
   try {
     const login = auth(),

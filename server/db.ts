@@ -2,6 +2,7 @@ import { ZodError } from "zod";
 import pg from "pg";
 import { createClient } from "@supabase/supabase-js";
 import { env, local, bucket } from "./config";
+import { stagingArchive } from "./archive";
 import { metrics, log, code } from "./observability";
 import { Fault, ensure } from "./validation";
 export type DB = pg.PoolClient;
@@ -64,9 +65,21 @@ const options = {
   },
 };
 export const auth = createClient(env.SUPABASE_URL, env.SUPABASE_PUBLISHABLE_KEY, options).auth;
-const store = createClient(env.SUPABASE_URL, env.SUPABASE_SECRET_KEY, options).storage;
-export const archive = store.from(bucket);
+const store = env.SUPABASE_SECRET_KEY
+  ? createClient(env.SUPABASE_URL, env.SUPABASE_SECRET_KEY, options).storage
+  : null;
+const relay =
+  env.APP_ENV === "staging" && env.ARCHIVE_TOKEN && !store
+    ? stagingArchive(env.SUPABASE_URL, env.ARCHIVE_TOKEN)
+    : null;
+const storage = relay ?? store?.from(bucket);
+if (!storage) throw Error("Missing archive configuration");
+export const archive = storage;
 export async function checkStorage() {
+  if (!store) {
+    ensure(relay && (await relay.check()), 503, "Kho sao lưu chưa sẵn sàng");
+    return;
+  }
   let { data, error } = await store.getBucket(bucket);
   if (!data && error?.message.toLowerCase().includes("not found")) {
     await store.createBucket(bucket, {

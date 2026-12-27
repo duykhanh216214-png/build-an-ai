@@ -7,7 +7,15 @@ const config = z
     LOG_LEVEL: z.enum(["info", "warn", "error"]).default("info"),
     SUPABASE_URL: z.url(),
     SUPABASE_PUBLISHABLE_KEY: z.string().min(20),
-    SUPABASE_SECRET_KEY: z.string().min(20),
+    SUPABASE_SECRET_KEY: z.string().min(20).optional(),
+    ARCHIVE_TOKEN: z
+      .string()
+      .regex(/^[a-zA-Z0-9_-]{43,128}$/)
+      .optional(),
+    CF_PAGES_PROJECT: z
+      .string()
+      .regex(/^[a-z0-9-]+$/)
+      .optional(),
     DATABASE_URL: z.string().regex(/^postgres(ql)?:\/\//),
     CLIENT_ORIGINS: z.string().trim().min(1),
     WORLD_CAPACITY: z.coerce.number().int().min(4).max(8).default(8),
@@ -22,6 +30,13 @@ export const env = config.data;
 export const local = env.APP_ENV === "development";
 export const origins = env.CLIENT_ORIGINS.split(",").map((x) => x.trim());
 export const bucket = "garage-imports";
+if (
+  env.ARCHIVE_TOKEN
+    ? env.APP_ENV !== "staging" || env.SUPABASE_SECRET_KEY !== undefined
+    : !env.SUPABASE_SECRET_KEY
+)
+  throw Error("Set a single storage credential for the current environment");
+const pages = env.CF_PAGES_PROJECT && "https://" + env.CF_PAGES_PROJECT + ".pages.dev";
 const dbUrl = new URL(env.DATABASE_URL);
 const supa = new URL(env.SUPABASE_URL);
 const ref = supa.hostname.split(".")[0];
@@ -36,9 +51,10 @@ if (
     dbUrl.pathname !== "/postgres" ||
     dbUrl.hash ||
     !env.SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_") ||
-    !env.SUPABASE_SECRET_KEY.startsWith("sb_secret_") ||
+    (env.SUPABASE_SECRET_KEY !== undefined && !env.SUPABASE_SECRET_KEY.startsWith("sb_secret_")) ||
     (env.APP_ENV === "production" && origins.some((x) => !x.startsWith("https://game."))) ||
-    (env.APP_ENV === "staging" && !origins.some((x) => x.startsWith("https://staging."))))
+    (env.APP_ENV === "staging" &&
+      !origins.some((x) => x.startsWith("https://staging.") || x === pages)))
 )
   throw new Error("Project ref, session pooler, application role or public origins do not match");
 if (

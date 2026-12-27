@@ -26,7 +26,7 @@ collisions.mjs smoke.mjs audio-decode.mjs fleet-fixture.mjs
 dist/index.html dist/_redirects dist/_headers dist/revision.txt server-dist/index.mjs
 docs/architecture.md docs/migration.md docs/recovery.md docs/deployment.md docs/testing.md
 '''.split()))
-for pattern in ('.github/workflows/*.yml', 'server/*.ts', 'supabase/migrations/*.sql',
+for pattern in ('.github/workflows/*.yml', 'server/*.ts', 'supabase/migrations/*.sql', 'supabase/functions/garage-archive/index.ts',
                 '*-rules.mjs', '*-test.mjs', 'scripts/*.mjs', 'scripts/*.sh', 'scripts/*.sql',
                 'scripts/package.py', 'tools/*.mjs', 'tools/*.cpp', 'tools/export-v23/*.js',
                 'tools/export-v23/*.html', 'tests/**/*.mjs', 'docs/*.md', 'docs/load-development.json', 'docs/load-mixed.json'):

@@ -41,7 +41,10 @@ app.get("/health", (_, res) => {
   res.json({
     ok: true,
     version: "v25-online",
-    release,
+    release:
+      !local && /^[a-f0-9]{40}$/.test(process.env.RAILWAY_GIT_COMMIT_SHA ?? "")
+        ? process.env.RAILWAY_GIT_COMMIT_SHA
+        : release,
     environment: env.APP_ENV,
     authOrigin: env.SUPABASE_URL,
   });
@@ -171,14 +174,19 @@ api.post(
   "/import",
   limit(4),
   express.json({ limit: "4mb", inflate: false }),
-  route(async (db, u, r) => ({ migration: await save.requestImport(db, u.id, r.body) })),
+  route(async (db, u, r) => ({
+    migration: await save.requestImport(db, u.id, r.body),
+  })),
 );
 api.post(
   "/bootstrap",
   limit(8),
   route((db, u, r) => {
     const b = z
-      .strictObject({ mode: z.enum(["new", "import"]), settings: v.settings.default({}) })
+      .strictObject({
+        mode: z.enum(["new", "import"]),
+        settings: v.settings.default({}),
+      })
       .parse(r.body);
     return save.bootstrap(db, u.id, b.mode, b.settings);
   }),
@@ -264,7 +272,10 @@ api.post(
     async (db, u, r) => {
       const { recipient, body } = v.chat.parse(r.body),
         room = rooms.participant(u).room.roomId;
-      return { room, message: await community.sendChat(db, u.id, room, body, recipient) };
+      return {
+        room,
+        message: await community.sendChat(db, u.id, room, body, recipient),
+      };
     },
     ({ message, room }) => {
       rooms.dispatch(message, room);

@@ -22,8 +22,9 @@ const env = {
   RAILWAY_ENVIRONMENT_ID: "qa-environment",
 };
 const gate = (vars = {}, ...options) =>
-  spawnSync(process.execPath, ["scripts/gate.mjs", ...options], { env: { ...env, ...vars } })
-    .status;
+  spawnSync(process.execPath, ["scripts/gate.mjs", ...options], {
+    env: { ...env, ...vars },
+  }).status;
 for (const patch of [
   { VITE_SUPABASE_PUBLISHABLE_KEY: "sb_secret_" + "X".repeat(32) },
   { VITE_SECRET_KEY: "reject" },
@@ -55,6 +56,23 @@ for (const mismatch of [
 ])
   assert.notEqual(gate(mismatch), 0);
 assert.notEqual(gate({ ...staging, CLIENT_URL: "https://other.qa.pages.dev" }, "--preview"), 0);
+const free = {
+  ...staging,
+  STAGING_API_HOST: "test-staging.up.railway.app",
+  CLIENT_URL: "https://qa.pages.dev",
+  VITE_API_URL: "https://test-staging.up.railway.app/api/v1",
+  VITE_WORLD_WS_URL: "wss://test-staging.up.railway.app",
+};
+assert.equal(gate(free), 0);
+assert.equal(gate({ ...free, CLIENT_URL: "https://review.qa.pages.dev" }, "--preview"), 0);
+for (const change of [
+  { STAGING_API_HOST: "other.up.railway.app" },
+  { STAGING_API_HOST: "" },
+  { APP_ENV: "production", GITHUB_REF: "refs/heads/main" },
+  { CLIENT_URL: "https://other.pages.dev" },
+  { CLIENT_URL: "https://qa.pages.dev.example.com" },
+])
+  assert.notEqual(gate({ ...free, ...change }), 0);
 const server = {
   ...env,
   SUPABASE_URL: env.VITE_SUPABASE_URL,
@@ -65,8 +83,26 @@ const server = {
     "postgresql://garage_login:placeholder@db." + project + ".supabase.co:5432/postgres",
 };
 const accepts = (patch) =>
-  spawnSync(process.execPath, ["server/config.ts"], { env: { ...server, ...patch } }).status === 0;
+  spawnSync(process.execPath, ["server/config.ts"], {
+    env: { ...server, ...patch },
+  }).status === 0;
 assert.ok(accepts({}));
+const archive = {
+  APP_ENV: "staging",
+  SUPABASE_SECRET_KEY: undefined,
+  ARCHIVE_TOKEN: "Q".repeat(64),
+  CLIENT_ORIGINS: "https://qa.pages.dev",
+};
+assert.ok(accepts(archive));
+for (const patch of [
+  { CF_PAGES_PROJECT: "other" },
+  { ARCHIVE_TOKEN: undefined },
+  { ARCHIVE_TOKEN: "short" },
+  { SUPABASE_SECRET_KEY: server.SUPABASE_SECRET_KEY },
+  { APP_ENV: "production", CLIENT_ORIGINS: server.CLIENT_ORIGINS },
+  { CLIENT_ORIGINS: "https://qa.pages.dev.attacker.test" },
+])
+  assert.equal(accepts({ ...archive, ...patch }), false);
 assert.ok(
   accepts({
     DATABASE_URL:

@@ -17,6 +17,14 @@ Giữ nguyên ký hiệu `<DOMAIN>` trong tài liệu cho đến khi có domain 
 
 URL origin phải đúng giao thức, host và cổng, không thêm dấu `/` cuối. REST và WebSocket đi vào cùng một dịch vụ và cùng cổng. Không đặt đường dẫn `/api/v1` trên URL socket.
 
+### Staging với địa chỉ miễn phí
+
+Có thể dùng chính tên miền do nhà cung cấp cấp. Xác nhận chúng trong hai dashboard trước khi phát hành. Đặt `CF_PAGES_PROJECT` cả trên Railway và trong bước build, `CLIENT_URL=https://<CF_PAGES_PROJECT>.pages.dev`, `CLIENT_ORIGINS` trùng chính xác địa chỉ này. Đặt `STAGING_API_HOST` bằng hostname Railway của dịch vụ, không có giao thức, sau đó dùng `https://<STAGING_API_HOST>/api/v1` và `wss://<STAGING_API_HOST>`. Bước kiểm tra so khớp chính xác tên đã chọn. Chỉ thêm địa chỉ review cụ thể vào danh sách origin khi thật sự dùng preview. Cấu hình Auth và SMTP vẫn cần thiết.
+
+Staging dùng một tiến trình và cho phép ngủ khi rảnh. Nếu kết nối thẳng đến PostgreSQL qua IPv6, bật IPv6 egress và kiểm tra chứng chỉ của máy chủ. Một số tài khoản Trial có hạn chế kết nối. Hãy kiểm tra lại hạn mức trước khi phát hành. Không gắn tự động vào nhánh nếu đang phát hành trực tiếp theo commit.
+
+Có thể giới hạn quyền Storage của server staging bằng cách triển khai `supabase/functions/garage-archive/index.ts` trong đúng project. Tạo chuỗi ngẫu nhiên 48 byte ở dạng base64url và lưu riêng trong `ARCHIVE_TOKEN` trên Railway. Thay `ARCHIVE_TOKEN_SHA256` trong bản triển khai của hàm bằng SHA-256 dạng hex chữ thường của chuỗi này. Không ghi chuỗi gốc vào mã, log hoặc trình duyệt. Hàm xác minh khóa máy chủ riêng trước mọi yêu cầu, nên chỉ hàm này dùng `verify_jwt=false`. Kiểm tra cả yêu cầu hợp lệ lẫn trường hợp bị từ chối. Bucket phải tồn tại trước với thiết lập như bên dưới. Chọn đúng một trong hai biến `ARCHIVE_TOKEN` và `SUPABASE_SECRET_KEY` cho game server staging. Khóa quản trị của các bước sao lưu trong CI vẫn phải lưu riêng. Production giữ nguyên quy trình phê duyệt và khóa tách biệt.
+
 ## 1. Supabase
 
 1. Tạo hai project, ưu tiên cùng vùng Singapore với Railway. Bật xác nhận email, tắt anonymous sign-in, đặt mật khẩu tối thiểu 10 ký tự. Cấu hình SMTP thật, quota phù hợp và kiểm tra gửi cả thư đăng ký lẫn thư reset. Mailpit chỉ dùng local.

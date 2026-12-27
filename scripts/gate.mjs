@@ -19,6 +19,14 @@ const host = preview
   ? new URL(env.VITE_API_URL).hostname.replace(/^api-staging\./, "")
   : client.hostname.replace(stage ? /^staging\./ : /^game\./, "");
 const api = stage ? "api-staging" : "api";
+// Free hosting uses independent, explicitly configured Pages and Railway hostnames.
+const useProvider = stage && !!env.STAGING_API_HOST;
+const validTarget = useProvider
+  ? /^[a-z0-9-]+\.up\.railway\.app$/.test(env.STAGING_API_HOST) &&
+    env.CLIENT_URL ===
+      "https://" + (preview ? "review." : "") + env.CF_PAGES_PROJECT + ".pages.dev" &&
+    env.VITE_API_URL === "https://" + env.STAGING_API_HOST + "/api/v1"
+  : host !== client.hostname && env.VITE_API_URL === "https://" + api + "." + host + "/api/v1";
 if (
   preview &&
   (!stage || env.CLIENT_URL !== "https://review." + env.CF_PAGES_PROJECT + ".pages.dev")
@@ -28,10 +36,9 @@ if (
   !/^[a-f0-9]{32}$/.test(env.CLOUDFLARE_ACCOUNT_ID) ||
   !/^([a-z0-9-]+)$/.test(env.CF_PAGES_PROJECT) ||
   !["production", "staging"].includes(env.APP_ENV) ||
-  host === client.hostname ||
+  !validTarget ||
   env.CLIENT_URL !== client.origin ||
   client.protocol !== "https:" ||
-  env.VITE_API_URL !== "https://" + api + "." + host + "/api/v1" ||
   env.VITE_SUPABASE_URL !== "https://" + env.SUPABASE_PROJECT_REF + ".supabase.co" ||
   env.GITHUB_REF !== (stage ? "refs/heads/develop" : "refs/heads/main")
 )
